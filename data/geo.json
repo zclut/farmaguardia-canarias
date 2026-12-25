@@ -1,0 +1,1596 @@
+{
+ "tf|barlovento|629482982|Travesía del casco urbano, 27": null,
+ "tf|barlovento|629482982|Travesía del casco urbano, 27 Lcdo. D. Anis M. Tohaimer Ali Qadri Travesía del casco urbano, 27": null,
+ "tf|alajero|639692668|Calle Santiago Apóstol 36 - Playa Santiago": {
+  "p": [
+   28.030576205663692,
+   -17.197811081338564
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|alajero|639692668|Calle Santiago Apóstol 36 - Playa Santiago Lcdo. D. Carlos Domingo Rodríguez de Vera Fernández Calle Santiago Apóstol 36 - Playa Santiago": {
+  "p": [
+   28.030576205663692,
+   -17.197811081338564
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|arico-y-fasnia|922547844|Ctra. Gral. Villa de Arico, 14 Lcda. Dª. Milagros Rodríguez Casais Ctra. Gral. Villa de Arico, 14": null,
+ "tf|arico-y-fasnia|922547844|Ctra. Gral. Villa de Arico, 14": null,
+ "tf|arico-y-fasnia|922161131|Carretera General del Sur Km., 63 - Arico Viejo": null,
+ "tf|arico-y-fasnia|922161131|Carretera General del Sur Km., 63 - Arico Viejo Lcdo. D. Jaime R. Dorta Marrero Carretera General del Sur Km., 63 - Arico Viejo": null,
+ "tf|candelaria|922502677|Calle Triquivijate, 6, C5, bajo (Candelaria)": null,
+ "tf|candelaria|922894270|Plaza de la Patrona de Canarias 10, Local A (Candelaria) Lcdo. D. Victor Vidarte Chico Avda. La Constitución, 25": {
+  "p": [
+   28.3522147,
+   -16.3704965
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922500531|Avda. Los Menceyes,24 -Residencial Laura-Las Caletillas": {
+  "p": [
+   28.3712587,
+   -16.3634465
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922506056|Avda. Marítima, 175- Frente Mercadona Caletillas": {
+  "p": [
+   28.38008590349958,
+   -16.36220714515595
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|candelaria|922875709|C/ Periodista Ernesto Salcedo,3": null,
+ "tf|candelaria|922894270|Plaza de la Patrona de Canarias 10, Local A (Candelaria)": {
+  "p": [
+   28.3522147,
+   -16.3704965
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922506125|Avda. La Constitución, 25 Lcdos. D. Ángel Luis Dorta Fumero y Dña. María Isabel Cabrera Amador Calle Triquivijate, 6, C5, bajo (Candelaria)": null,
+ "tf|arico-y-fasnia|922164176|C/ Real, 12 Porís de Abona": {
+  "p": [
+   28.1634839,
+   -16.4334237
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922506125|Avda. La Constitución, 25": null,
+ "tf|arico-y-fasnia|922164176|C/ Real, 12 Porís de Abona Lcda. Dª. Ana Lucia Rufino Hernández C/ Real, 12 Porís de Abona": {
+  "p": [
+   28.1634839,
+   -16.4334237
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922502677|Calle Triquivijate, 6, C5, bajo (Candelaria) Lcda. Dª. Mª Ángeles Castelló Gómez Avda. Los Menceyes,24 -Residencial Laura-Las Caletillas": null,
+ "tf|candelaria|922500531|Avda. Los Menceyes,24 -Residencial Laura-Las Caletillas Lcda. Dª. Mª Inmaculada Rodríguez Baeza Avda. Marítima, 175- Frente Mercadona Caletillas": {
+  "p": [
+   28.3712587,
+   -16.3634465
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|candelaria|922506056|Avda. Marítima, 175- Frente Mercadona Caletillas Lcdo. D. Antonio Díaz Díaz C/ Periodista Ernesto Salcedo,3": {
+  "p": [
+   28.38008590349958,
+   -16.36220714515595
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|el-paso|922485077|C/ Tanausú, 14 - El Paso Lcda. Dª. Elena Jurado Cordovez C/ Tanausú, 14 - El Paso": null,
+ "tf|el-pinar|922558301|C/ Manuelvas S/N El Pinar Lcdo. D. Luis Martín García Matanza C/ Manuelvas S/N El Pinar": null,
+ "tf|el-pinar|922558301|C/ Manuelvas S/N El Pinar": null,
+ "tf|el-paso|922485344|Avda. Islas Canarias, nº 4 local A - El Paso": {
+  "p": [
+   28.6507238,
+   -17.8805771
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|el-paso|922485077|C/ Tanausú, 14 - El Paso": null,
+ "tf|el-paso|922485344|Avda. Islas Canarias, nº 4 local A - El Paso Lcdo. D. Sixto Ramón González Avda. Islas Canarias, nº 4 local A - El Paso": {
+  "p": [
+   28.6507238,
+   -17.8805771
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|buenavista-los-silos|624851799|Avda. de Daute, 8 (Buenavista)": {
+  "p": [
+   28.3741455,
+   -16.8508237
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|buenavista-los-silos|922840734|C/ Félix Benitez de Lugo,25 (Los Silos)": {
+  "p": [
+   28.365481,
+   -16.8193144
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|buenavista-los-silos|922840165|C/ del Olivo, 1 (Los Silos)": null,
+ "tf|buenavista-los-silos|677860783|Carretera General al Puertito, 142, San José (Los Silos) Lcdo. D. Jacobo González Márquez C/ San Juan, 1 (La Caleta de Interián)": null,
+ "tf|buenavista-los-silos|922127380|C/ Puerto, 12 (Buenavista)": {
+  "p": [
+   28.3711231,
+   -16.8513153
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|buenavista-los-silos|922841213|C/ San Juan, 1 (La Caleta de Interián) Lcdas. Dª. Mª Eugenia Miranda Bencomo - Dª. Mª Eugenia Bencomo Trujillo Avda. de Daute, 8 (Buenavista)": null,
+ "tf|buenavista-los-silos|677860783|Carretera General al Puertito, 142, San José (Los Silos)": null,
+ "tf|buenavista-los-silos|624851799|Avda. de Daute, 8 (Buenavista) Lcdo. D. Aurelio García de Armas C/ del Olivo, 1 (Los Silos)": {
+  "p": [
+   28.3741455,
+   -16.8508237
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|buenavista-los-silos|922840165|C/ del Olivo, 1 (Los Silos) Lcda. Dª. Marta Trujillo Miranda C/ Puerto, 12 (Buenavista)": null,
+ "tf|buenavista-los-silos|922841213|C/ San Juan, 1 (La Caleta de Interián)": null,
+ "tf|garachico|922830354|C/ Martín Andújar, 5 (Garachico) Lcdo. D. Francisco Angulo Hernández C/ Martín Andújar, 5 (Garachico)": {
+  "p": [
+   28.3724458,
+   -16.7643836
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|garachico|922830356|Plaza Juan González de la Torre, 2 (Garachico)": {
+  "p": [
+   28.3725307,
+   -16.7657251
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|garachico|922830356|Plaza Juan González de la Torre, 2 (Garachico) Lcda. Dª. Mª de la Luz Acevedo Martín Plaza Juan González de la Torre, 2 (Garachico)": {
+  "p": [
+   28.3725307,
+   -16.7657251
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|garachico|922830354|C/ Martín Andújar, 5 (Garachico)": {
+  "p": [
+   28.3724458,
+   -16.7643836
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|buenavista-los-silos|922127380|C/ Puerto, 12 (Buenavista) Lcdo. D. Aner Suárez Yanes C/ Félix Benitez de Lugo,25 (Los Silos)": {
+  "p": [
+   28.3711231,
+   -16.8513153
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-guancha-san-juan-de-la-rambla|646314992|Travesía San José, 38 B (San Juan de la Rambla) Lcda. Dª. Carmen Luisa Larruga Riera Travesía San José, 38 B (San Juan de la Rambla)": null,
+ "tf|la-guancha-san-juan-de-la-rambla|646314992|Travesía San José, 38 B (San Juan de la Rambla)": null,
+ "tf|la-guancha-san-juan-de-la-rambla|629614159|Avda. Hipólito Sinforiano-Edf. Pascual y Nieves, local 24 (La Guancha)": null,
+ "tf|la-guancha-san-juan-de-la-rambla|922350634|Avda. VIII de Agosto, 26 (Santo Domingo-La Guancha)": null,
+ "tf|la-guancha-san-juan-de-la-rambla|629614159|Avda. Hipólito Sinforiano-Edf. Pascual y Nieves, local 24 (La Guancha) Lcdo. D. José Villarino Trujillo Avda. Hipólito Sinforiano-Edf. Pascual y Nieves, local 24 (La Guancha)": null,
+ "tf|la-frontera|922556005|C/ Rafael Zamora S/N La Frontera Lcda. Dª. María del Carmen Súarez Siverio C/ Rafael Zamora S/N La Frontera": null,
+ "tf|la-frontera|922556005|C/ Rafael Zamora S/N La Frontera": null,
+ "tf|la-guancha-san-juan-de-la-rambla|673627369|Avda. La Libertad, 24 (San Juan de la Rambla)": {
+  "p": [
+   28.3938609,
+   -16.6504359
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-guancha-san-juan-de-la-rambla|673627369|Avda. La Libertad, 24 (San Juan de la Rambla) Lcdo. D. José Vicente Díaz Falcón Avda. La Libertad, 24 (San Juan de la Rambla)": {
+  "p": [
+   28.3938609,
+   -16.6504359
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-guancha-san-juan-de-la-rambla|922350634|Avda. VIII de Agosto, 26 (Santo Domingo-La Guancha) Lcdo. D. Raúl Anselmo Martín-Peñasco Capote Avda. VIII de Agosto, 26 (Santo Domingo-La Guancha)": null,
+ "tf|la-cuesta|922642555|Avda. Los Menceyes, 280 ( La Cuesta)": {
+  "p": [
+   28.468881320495996,
+   -16.28983990748324
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922646717|Avda. Los Menceyes, 246 (La Higuerita) Lcda. Dª. Miriam Alonso Plasencia C/ Abreu Valdés, 29 (Plaza barrio Candelaria)": {
+  "p": [
+   28.469160578158313,
+   -16.29206121519235
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922645054|Avda. Los Menceyes, 375 (La Cuesta)": {
+  "p": [
+   28.468296469481498,
+   -16.287015301197652
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922662949|Ctra. Gral. Cuesta-Taco,84 (Junto bar los Pinos)": null,
+ "tf|la-cuesta|922252301|Avda. Los Menceyes,54(Museo de la Ciencia) Lcda. Dª. Mª del Pilar Domínguez Viejo Carretera Gral., 409 (La Cuesta)": null,
+ "tf|la-cuesta|922640377|Carretera General La Cuesta-Taco, 33": null,
+ "tf|la-cuesta|922251119|C/ Francisco Afonso Carrillo, nº 40 (La Verdellada)": {
+  "p": [
+   28.48079489315154,
+   -16.306934668745104
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922645654|C/Virgen de Begoña,44 (Vistabella-La Cuesta)": {
+  "p": [
+   28.4654787,
+   -16.2830164
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-cuesta|922646717|Avda. Los Menceyes, 246 (La Higuerita)": {
+  "p": [
+   28.469160578158313,
+   -16.29206121519235
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922644057|Carretera Gral., 409 (La Cuesta)": {
+  "p": [
+   28.4677847,
+   -16.2848416
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-cuesta|922671063|C/ Abreu Valdés, 29 (Plaza barrio Candelaria)": {
+  "p": [
+   28.47043537181505,
+   -16.28500576011057
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-cuesta|922252301|Avda. Los Menceyes,54(Museo de la Ciencia)": null,
+ "tf|la-cuesta|922645654|C/Virgen de Begoña,44 (Vistabella-La Cuesta) Lcdo. D. Alejandro Dormido Garrosa Avda. Los Menceyes, 246 (La Higuerita)": {
+  "p": [
+   28.4654787,
+   -16.2830164
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-cuesta|922642555|Avda. Los Menceyes, 280 ( La Cuesta) Lcdo. D. Guillermo Rodríguez Rodríguez Avda. Los Menceyes, 280 ( La Cuesta)": {
+  "p": [
+   28.468881320495996,
+   -16.28983990748324
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|los-llanos-de-aridane|922460238|C/ Dr. Fleming, 13": {
+  "p": [
+   28.6589583,
+   -17.9138822
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|los-llanos-de-aridane|922460957|Avenida Venezuela, nº 11": {
+  "p": [
+   28.6577733,
+   -17.9123019
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|los-llanos-de-aridane|922462290|Carretera Puerto Naos, 103 (Triana)": null,
+ "tf|los-llanos-de-aridane|922461105|C/. Manuel de Falla, 16 - Argual Lcda. Dª. Margarita Delgado Lorenzo C/ Real, 11": {
+  "p": [
+   28.6587713,
+   -17.9214734
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|los-llanos-de-aridane|822122878|Avda. Carlos Francisco Lorenzo Navarro, 77. Edf. Roma (Los Llanos Aridane)": null,
+ "tf|la-cuesta|922640377|Carretera General La Cuesta-Taco, 33 Lcda. Dª. Rosa Mª Lecuona Neumann Avda. Los Menceyes,54(Museo de la Ciencia)": null,
+ "tf|los-llanos-de-aridane|922462487|C/. Carlos Francisco Lorenzo Navarro, 8 Lcda. Dª. Laura Cristina Catalán Vicente C/. Manuel de Falla, 16 - Argual": null,
+ "tf|los-llanos-de-aridane|822122878|Avda. Carlos Francisco Lorenzo Navarro, 77. Edf. Roma (Los Llanos Aridane) Lcdos. D. J.J. Padrón González - Dª. A. Mª. Padrón Zapata C/. Carlos Francisco Lorenzo Navarro, 8": null,
+ "tf|los-llanos-de-aridane|922461552|C/ Real, 11": {
+  "p": [
+   28.6585943,
+   -17.9118121
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|los-llanos-de-aridane|922460238|C/ Dr. Fleming, 13 Lcda. Dª. Luz María Camacho Díaz Carretera Puerto Naos, 103 (Triana)": {
+  "p": [
+   28.6589583,
+   -17.9138822
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|los-llanos-de-aridane|922462290|Carretera Puerto Naos, 103 (Triana) Lcdo. D. Esteban Cirilo Brito Ramos Avda. Carlos Francisco Lorenzo Navarro, 77. Edf. Roma (Los Llanos Aridane)": null,
+ "tf|san-andres-y-sauces|922450230|Carretera General San Andrés y Sauces": null,
+ "tf|san-andres-y-sauces|689583086|Carretera General, 11 - San Andrés y Sauces": null,
+ "tf|san-andres-y-sauces|689583086|Carretera General, 11 - San Andrés y Sauces Lcda. Dª. Natalia Martín Romera Carretera General San Andrés y Sauces": null,
+ "tf|los-llanos-de-aridane|922461105|C/. Manuel de Falla, 16 - Argual": {
+  "p": [
+   28.6587713,
+   -17.9214734
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922737563|Avda. José Miguel Galván Bello, 10 GOLF DEL SUR (San Miguel)": null,
+ "tf|los-llanos-de-aridane|922462487|C/. Carlos Francisco Lorenzo Navarro, 8": null,
+ "tf|san-miguel-y-granadilla|922391217|C/ La Hoyita Esq. C/ Princesa Dácil, San Isidro (Granadilla)": null,
+ "tf|san-miguel-y-granadilla|922770152|C/ Calvario, 30 (Granadilla) Lcda. Dª. Ángeles Gómez Delgado C/ Fundadores Cooperativa, 48 Las Chafiras (San Miguel)": {
+  "p": [
+   28.1209988,
+   -16.577585
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922772441|C/ Mencey, nº 25 Charco del Pino (Granadilla)": null,
+ "tf|san-andres-y-sauces|922450230|Carretera General San Andrés y Sauces Lcdo. D. Marcelo M. Rodríguez Fuertes Carretera General, 11 - San Andrés y Sauces": null,
+ "tf|san-miguel-y-granadilla|922391432|Avda. Santa Cruz, 139, San Isidro (Granadilla)": {
+  "p": [
+   28.0748406,
+   -16.5571121
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|san-miguel-y-granadilla|922772227|C/ San Francisco, nº 16 bajo, (Junto al Juzgado en Granadilla)": {
+  "p": [
+   28.12391,
+   -16.5774394
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922167328|C/ Hermano Pedro, nº 14 Aldea Blanca (San Miguel)": null,
+ "tf|san-miguel-y-granadilla|922176923|Calle Ripalda 2 - El Médano (Granadilla)": {
+  "p": [
+   28.0449063,
+   -16.5394616
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922771253|C/ El Brocal, 21 (Granadilla)": {
+  "p": [
+   28.1144933,
+   -16.5774562
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922170196|Avenida Los Abrigos, 17 Los Abrigos (Granadilla)": {
+  "p": [
+   28.0299512,
+   -16.5925195
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922392345|Avda. Santa Cruz, 66 San Isidro (Granadilla)": {
+  "p": [
+   28.0798613,
+   -16.558933
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922770152|C/ Calvario, 30 (Granadilla)": {
+  "p": [
+   28.1209988,
+   -16.577585
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922631014|Ctra. Gral. Las Galletas, TF- 652,92 local 3, Guargacho (San Miguel) Lcdo. D. Iván Jesús Cruz Tomé C/ El Saltadero, nº 11F San Isidro (Granadilla)": null,
+ "tf|san-miguel-y-granadilla|922700029|Carretera General del Sur, 142 (San Miguel CASCO) Lcdas. Dª. Mª Carmen Díaz Fdez. - Dª. Laura Botella Díaz Avenida José Miguel Galván Bello, 34 El Médano (Granadilla)": {
+  "p": [
+   28.0987723,
+   -16.6190413
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922395709|C/ El Saltadero, nº 11F San Isidro (Granadilla)": null,
+ "tf|san-miguel-y-granadilla|922735139|C/ Fundadores Cooperativa, 48 Las Chafiras (San Miguel)": null,
+ "tf|san-miguel-y-granadilla|922772441|C/ Mencey, nº 25 Charco del Pino (Granadilla) Lcda. Dª. Silvia María Perdomo Morales C/ Hermano Pedro, nº 14 Aldea Blanca (San Miguel)": {
+  "p": [
+   28.057209105179574,
+   -16.615136329973254
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-miguel-y-granadilla|922771253|C/ El Brocal, 21 (Granadilla) Lcda. Dª. Concepción Eva Duro García Avda. Santa Cruz, 66 San Isidro (Granadilla)": {
+  "p": [
+   28.1144933,
+   -16.5774562
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-miguel-y-granadilla|922631014|Ctra. Gral. Las Galletas, TF- 652,92 local 3, Guargacho (San Miguel)": null,
+ "tf|san-miguel-y-granadilla|922700029|Carretera General del Sur, 142 (San Miguel CASCO)": {
+  "p": [
+   28.0987723,
+   -16.6190413
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-sebastian-de-la-gomera|922141607|C/ Orilla del Llano, 4 (La Lomada)": {
+  "p": [
+   28.092205076583014,
+   -17.10822140415188
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-sebastian-de-la-gomera|922141607|C/ Orilla del Llano, 4 (La Lomada) Lcda. Dª. Mª del Pilar García Darias C/ Orilla del Llano, 4 (La Lomada)": {
+  "p": [
+   28.092205076583014,
+   -17.10822140415188
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-sebastian-de-la-gomera|922141605|Avda. José Aguiar, 28 local B-Urb Pintor Aguiar": {
+  "p": [
+   28.1008818,
+   -17.1211087
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-sebastian-de-la-gomera|922141605|Avda. José Aguiar, 28 local B-Urb Pintor Aguiar Lcda. Dª. Divina Creus Rey Avda. José Aguiar, 28 local B-Urb Pintor Aguiar": {
+  "p": [
+   28.1008818,
+   -17.1211087
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-sebastian-de-la-gomera|922870425|C/ Real, 119": null,
+ "tf|san-sebastian-de-la-gomera|922870425|C/ Real, 119 Lcda. Dª. Candelaria Fernández Bencomo C/ Real, 119": null,
+ "tf|san-sebastian-de-la-gomera|922870157|C/ Real, 34": {
+  "p": [
+   28.0927403,
+   -17.1114133
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-sebastian-de-la-gomera|922870157|C/ Real, 34 Lcdo. D. Cristopher Díaz Cedrés C/ Real, 34": {
+  "p": [
+   28.0927403,
+   -17.1114133
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922411903|C/ O`Daly, 11 Lcdo. D. Emerio Henríquez Martín C/ Pérez de Brito, 94": {
+  "p": [
+   28.6827043,
+   -17.7651521
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922416839|C/ O`Daly, 42": {
+  "p": [
+   28.6814462,
+   -17.76663
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922412009|C/Anselmo Pérez Brito, 4": {
+  "p": [
+   28.6836407,
+   -17.7643824
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922411903|C/ O`Daly, 11": {
+  "p": [
+   28.6827043,
+   -17.7651521
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922416839|C/ O`Daly, 42 Lcda. Dª. Rosario Díaz Díaz C/ O`Daly, 11": {
+  "p": [
+   28.6814462,
+   -17.76663
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922420201|C/ Pérez de Brito, 94": {
+  "p": [
+   28.6867768,
+   -17.7614072
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922412009|C/Anselmo Pérez Brito, 4 Lcda. Dª. Carmen Yelitza Hernández Pérez C/ O`Daly, 42": {
+  "p": [
+   28.6836407,
+   -17.7643824
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valle-gran-rey|638412021|Urbanización La Palomera, S/N Lcdo. D. Alejandro Trujillo Chinea Urbanización La Palomera, S/N": null,
+ "tf|valle-gran-rey|638412021|Urbanización La Palomera, S/N": null,
+ "tf|vallehermoso|613764369|Avda. Guillermo Ascanio, 13 Lcda. Dª. Lucía Pérez Ramos Avda. Guillermo Ascanio, 13": {
+  "p": [
+   28.1802668,
+   -17.2654881
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|vallehermoso|613764369|Avda. Guillermo Ascanio, 13": {
+  "p": [
+   28.1802668,
+   -17.2654881
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valle-gran-rey|648192190|Avda. Playa Calera, nº 7": null,
+ "tf|valle-gran-rey|648192190|Avda. Playa Calera, nº 7 Lcda. Dª. Carla Sabina Scacco Avda. Playa Calera, nº 7": null,
+ "tf|valverde|922554497|C/ San Francisco, 8 esquina Jesús de Nazareno Lcdas. Dª. Aránzazu Mª Monteseguro Padrón y Dª. Mª Luisa González Mérida C/ San Francisco, 8 esquina Jesús de Nazareno": {
+  "p": [
+   27.8061421,
+   -17.9149258
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922420201|C/ Pérez de Brito, 94 Lcdos. D. Emerio Henríquez Martín - D. Leopoldo Martín Martín C/Anselmo Pérez Brito, 4": {
+  "p": [
+   28.6867768,
+   -17.7614072
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valverde|922554497|C/ San Francisco, 8 esquina Jesús de Nazareno": {
+  "p": [
+   27.8061421,
+   -17.9149258
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922567262|C/ Sabandeños,2 esq. Camino Real, Bco.Las Lajas (Tacoronte)": null,
+ "tf|tijarafe|683472021|Avenida Princesa Tinavana, 11 (Tijarafe)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922560059|Carretera General, 94 -Tacoronte": null,
+ "tf|tijarafe|683472021|Avenida Princesa Tinavana, 11 (Tijarafe) Lcda Dª Mª Carmen Cavallé de Moya Cruz Avenida Princesa Tinavana, 11 (Tijarafe)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922560660|Carretera General del Norte, 62 - Tacoronte": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922893791|C/ San Juan, nº 95 (LA VICTORIA) 2 mié 00:00h a 09:00h": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922575008|Carretera Las Breñas, 25 Los Angeles (El Sauzal)": {
+  "p": [
+   28.469926,
+   -16.4408278
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922300839|C/ Dr. Pérez, 15 (Santa Úrsula)": {
+  "p": [
+   28.4263931,
+   -16.489841
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922561418|Carretera Gral. del Norte, 374 Los Naranjeros (Tacoronte)": {
+  "p": [
+   28.486467,
+   -16.3898233
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922560486|Carretera General, 4 - Tacoronte": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922577198|C/ Real, 160": {
+  "p": [
+   28.4500358,
+   -16.4523293
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922580030|C/ Pérez Díaz, 32": {
+  "p": [
+   28.435142446796014,
+   -16.46821892567454
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922563454|Carretera Tacoronte-Tejina, 181 Barrio San Juan (Tacoronte)": {
+  "p": [
+   28.5009657,
+   -16.406749
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922580657|Carretera General del Norte, nº 38 (La Pólvora)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922571010|C/ Herrería, 67 esq. Moralillo Barrio Guayonje (Tacoronte)": {
+  "p": [
+   28.4885216,
+   -16.4169708
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922577402|Carretera General de Norte, S/N, (La Matanza)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922893791|C/ San Juan, nº 95 (LA VICTORIA)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922561715|Carretera General del Norte, 232 - Tacoronte": {
+  "p": [
+   28.4788159,
+   -16.4037726
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922300079|C/ España, nº 11, local nº 5": {
+  "p": [
+   28.4255636,
+   -16.490933
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922560874|Avda. Inmaculada Concepción, 22 (El Sauzal)": {
+  "p": [
+   28.4797274,
+   -16.4352042
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922584386|C/ Camino Real, 77 - Agua García (Tacoronte) 9 mié 00:00h a 09:00h": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922584386|C/ Camino Real, 77 - Agua García (Tacoronte)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922301795|Carretera España,124 Cuatro Caminos": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922585200|C/ San Cristóbal, 43 Ravelo (El Sauzal) 23 mié 00:00h a 09:00h": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922577198|C/ Real, 160 16 mié 00:00h a 09:00h": {
+  "p": [
+   28.4500358,
+   -16.4523293
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922300213|Carretera Provincial, 145 (Cuesta la Villa)": null,
+ "tf|la-orotava-los-realejos|922362965|C/ El Castillo, nº 1 (LOS REALEJOS).": null,
+ "tf|la-orotava-los-realejos|922375097|Carretera Gral. TF 320, Nº 35 Las Arenas, La Vera (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922354449|Carretera General La Zamora, 105 (LOS REALEJOS)": null,
+ "tf|la-orotava-los-realejos|922363684|C/ Longuera, S/N Edif. Lara. local 36 (LOS REALEJOS)": null,
+ "tf|la-orotava-los-realejos|922308906|Ctra. General, nº 63 (La Perdoma) LA OROTAVA 2 mié 00:00h a 09:00h": null,
+ "tf|la-orotava-los-realejos|922321006|Plaza La Piedad, 1 (LA OROTAVA)": {
+  "p": [
+   28.3841234,
+   -16.5223272
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922580957|Carretera General del Norte, 206 Los Bajos": {
+  "p": [
+   28.478203358063286,
+   -16.405247288784352
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-orotava-los-realejos|922340217|C/ Guillermo Camacho, 25 (LOS REALEJOS)": {
+  "p": [
+   28.3862457,
+   -16.5884811
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922330238|C/ Sor Soledad Cobián, 13 (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922323450|C/ Calvario, 32 (LA OROTAVA)": {
+  "p": [
+   28.3927005,
+   -16.5219033
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922340211|Avda. de los Remedios, 22 (LOS REALEJOS)": {
+  "p": [
+   28.3799416,
+   -16.5848494
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922330063|Paseo Domínguez Afonso, 9 (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922346099|Carretera General S/N (La Montañeta) LOS REALEJOS": null,
+ "tf|la-orotava-los-realejos|922330094|C/Inocencio García, 13 (LA OROTAVA)": {
+  "p": [
+   28.3901053,
+   -16.525085
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922340057|C/ San Agustín, 63 (LOS REALEJOS)": {
+  "p": [
+   28.3888946,
+   -16.5855804
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922340357|Avda. de los Remedios, 48 (LOS REALEJOS)": {
+  "p": [
+   28.3804891,
+   -16.5833098
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922093546|C/ Marqués, 38 (LA OROTAVA)": {
+  "p": [
+   28.3853007,
+   -16.5245906
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922580957|Carretera General del Norte, 206 Los Bajos 30 mié 00:00h a 09:00h": {
+  "p": [
+   28.478203358063286,
+   -16.405247288784352
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-orotava-los-realejos|922362446|C/ El Toscal, nº 10-12 (LOS REALEJOS)": {
+  "p": [
+   28.4006632,
+   -16.5737349
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|822144884|Avda. de Canarias, 37 (Edf. Avenida) LOS REALEJOS 9 mié 00:00h a 09:00h": {
+  "p": [
+   28.3869206,
+   -16.5847461
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922308906|Ctra. General, nº 63 (La Perdoma) LA OROTAVA": null,
+ "tf|la-orotava-los-realejos|922953861|Avda. Mayorazgo de Franchi 9, El Mayorazgo, (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922331855|C/ Los Hoyos, 9 (Barrio San Antonio) LA OROTAVA 16 mié 00:00h a 09:00h": {
+  "p": [
+   28.381789786818185,
+   -16.532950417419354
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-orotava-los-realejos|922332100|C/ Las Araucarias, 6 frente Pabellón Quiquirá (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922324204|Calle Alemania, 1. Urb. Las Cuevas Ctra. Gral. La Orotava-Sta. Úrsula (LA OROTAVA)": {
+  "p": [
+   28.4019056,
+   -16.5076204
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922330539|C/ San Juan Bosco, nº 3 Edif Temait I (LA OROTAVA)": null,
+ "tf|la-orotava-los-realejos|922334483|Ctra Gral. Las Cañadas, nº 178, local E1 Barroso LA OROTAVA": null,
+ "tf|la-orotava-los-realejos|922894584|C/ Puldón Natero, nº 32 (La Cruz Santa) LOS REALEJOS": {
+  "p": [
+   28.37894957640245,
+   -16.565827532739007
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-orotava-los-realejos|922330229|Avda. de Canarias, 10 (LA OROTAVA)": null,
+ "tf|agulo-hermigua|922146036|Carretera General, 14 (AGULO)": null,
+ "tf|agulo-hermigua|691752734|Carretera General, 121 (HERMIGUA)": null,
+ "tf|agulo-hermigua|691752734|Carretera General, 121 (HERMIGUA) Lcdo. D. José Luis Trujillo Trujillo - Carretera General, 14 (AGULO) - (922-14-60-36) Lcda. Dª. Dorotea Isabel Fernández Bencomo - Carretera General, 121 (HERMIGUA) - (691-75-27-34)": null,
+ "tf|la-orotava-los-realejos|822144884|Avda. de Canarias, 37 (Edf. Avenida) LOS REALEJOS": {
+  "p": [
+   28.3869206,
+   -16.5847461
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922340057|C/ San Agustín, 63 (LOS REALEJOS) 23 mié 00:00h a 09:00h": {
+  "p": [
+   28.3888946,
+   -16.5855804
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922093546|C/ Marqués, 38 (LA OROTAVA) 30 mié 00:00h a 09:00h": {
+  "p": [
+   28.3853007,
+   -16.5245906
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guimar-arafo|922528911|Avda. Cristobal Colón, 31, Edif. Garoé, bloque 1 local 2 (Puertito de GÜIMAR)": {
+  "p": [
+   28.2967531,
+   -16.3756936
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guimar-arafo|922511722|C/ Amilcar González Díaz, nº 2 (ARAFO)": {
+  "p": [
+   28.3403901,
+   -16.4180937
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guimar-arafo|922510211|Plaza San Pedro, 2 Lcdo. D. José Curbelo Gil. Avda. Santa Cruz, 46": {
+  "p": [
+   28.31536866345323,
+   -16.407817619320056
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|guimar-arafo|922511158|C/ Nicaragua, 41 (Barrio de Fátima)": null,
+ "tf|guimar-arafo|922512151|C/ Nicaragua, 2 Esq. C/ Honduras": null,
+ "tf|guimar-arafo|922510465|Avda. Obispo Pérez Cáceres, 10 Lcda. Dª. Mª Mercedes Rodríguez Casais- Lcdo. D. Jorge Rodríguez Rodríguez Plaza San Pedro, 2": null,
+ "tf|guimar-arafo|922510209|C/ Dean Pérez Cáceres, 62": null,
+ "tf|guimar-arafo|922511798|Avda. Santa Cruz, 46": {
+  "p": [
+   28.3183698,
+   -16.4082848
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guimar-arafo|922510209|C/ Dean Pérez Cáceres, 62 Lcda. Besay Olivera García / Lcdo. Romén Temiño García Avda. Obispo Pérez Cáceres, 10": null,
+ "tf|guimar-arafo|922510211|Plaza San Pedro, 2": {
+  "p": [
+   28.31536866345323,
+   -16.407817619320056
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|guimar-arafo|922512151|C/ Nicaragua, 2 Esq. C/ Honduras Lcda. Dª. Juana Mª Monje García y Lcdo. D. José Javier Perera Molina C/ Dean Pérez Cáceres, 62": null,
+ "tf|santa-cruz-de-tenerife|922271279|Calle Horacio Nelson, 21": {
+  "p": [
+   28.4702665,
+   -16.2619496
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guimar-arafo|922510465|Avda. Obispo Pérez Cáceres, 10": null,
+ "tf|guimar-arafo|922511158|C/ Nicaragua, 41 (Barrio de Fátima) Lcda. Dª. Fátima Díaz Guillén C/ Nicaragua, 2 Esq. C/ Honduras": null,
+ "tf|guia-de-isora-santiago-del-teide|922850004|C/ Arriba, 36 (Guía de Isora)": {
+  "p": [
+   28.2112967,
+   -16.7797001
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922850131|Avenida de Isora, 66 (Guía de Isora)": null,
+ "tf|guia-de-isora-santiago-del-teide|922861612|C/ Flor de Pascua, nº 4 Edf. Concanasa Local 14 (Los Gigantes)": null,
+ "tf|guia-de-isora-santiago-del-teide|922860579|Avda. V Centenario, 46 Bajo (Puerto de Santiago)": null,
+ "tf|guia-de-isora-santiago-del-teide|922863450|Avenida Coronel Gorrín, 30 (Tamaimo) Lcda. Dª. Mª Concepción Yanes Pérez Avda. Reina Sofía S/N (Playa San Juan)": {
+  "p": [
+   28.2692513,
+   -16.8188725
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922865440|Avda. Reina Sofía S/N (Playa San Juan)": null,
+ "tf|guia-de-isora-santiago-del-teide|922863043|Avda. de la Iglesia, nº 19 (Santiago del Teide) Lcda. Dª. Nuria Gayán Margelí Avenida Marítima nº 18, esquina C/El Lajial 2, Edificio Canaimo, local nº 5 (Playa de la Arena)": {
+  "p": [
+   28.2957309,
+   -16.8153401
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922852377|Paseo de la Libertad, 7 (Chio - Guía de Isora)": {
+  "p": [
+   28.236683171763776,
+   -16.794548354753264
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922852377|Paseo de la Libertad, 7 (Chio - Guía de Isora) Lcda. Dña. Belén Llarena Trulock C/ Flor de Pascua, nº 4 Edf. Concanasa Local 14 (Los Gigantes)": {
+  "p": [
+   28.236683171763776,
+   -16.794548354753264
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922866217|Avda. Pescadores, 37 (Alcalá)": {
+  "p": [
+   28.2019056,
+   -16.8277065
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922863043|Avda. de la Iglesia, nº 19 (Santiago del Teide)": {
+  "p": [
+   28.2957309,
+   -16.8153401
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922863450|Avenida Coronel Gorrín, 30 (Tamaimo)": {
+  "p": [
+   28.2692513,
+   -16.8188725
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|icod-de-los-vinos|922094859|Paseo las Américas 48, Edificio Tili, Local 5 (Playa San Marcos) - Icod Lcda. Dª. Mª Angélica Delgado González Carretera General Icod-Guia, 14 (Las Canales)": null,
+ "tf|guia-de-isora-santiago-del-teide|922861732|Avenida Marítima nº 18, esquina C/El Lajial 2, Edificio Canaimo, local nº 5 (Playa de la Arena)": {
+  "p": [
+   28.23204931977813,
+   -16.841430604477562
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|guia-de-isora-santiago-del-teide|922865440|Avda. Reina Sofía S/N (Playa San Juan) Lcda. Dª. Almudena del Barrio Hernández C/ Arriba, 36 (Guía de Isora)": null,
+ "tf|icod-de-los-vinos|922810235|Avda. 25 de Abril, 24": null,
+ "tf|icod-de-los-vinos|922815642|Carretera del Amparo, 77 Edf. Los Faroles": null,
+ "tf|guia-de-isora-santiago-del-teide|922861732|Avenida Marítima nº 18, esquina C/El Lajial 2, Edificio Canaimo, local nº 5 (Playa de la Arena) Lcdo. D. Eduardo Eloy Melián Díaz Avda. Pescadores, 37 (Alcalá)": {
+  "p": [
+   28.23204931977813,
+   -16.841430604477562
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|icod-de-los-vinos|922121804|Avda. Chincanayros, 37 (La Mancha)": null,
+ "tf|icod-de-los-vinos|922810741|C/ Key Muñoz, 3 Lcda. Dª. Begoña Domínguez Sarricolea C/ San Sebastián, 3 (al lado de correos)": {
+  "p": [
+   28.3677536,
+   -16.718625
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|icod-de-los-vinos|922810782|C/ San Sebastián, 3 (al lado de correos)": null,
+ "tf|icod-de-los-vinos|922813351|Avda. Francisco de Miranda, 17": null,
+ "tf|icod-de-los-vinos|922094859|Paseo las Américas 48, Edificio Tili, Local 5 (Playa San Marcos) - Icod": null,
+ "tf|icod-de-los-vinos|922810543|Avenida Príncipes de España, 42 - La Centinela": null,
+ "tf|icod-de-los-vinos|922121364|C/ San Agustín, 92": {
+  "p": [
+   28.369230418765152,
+   -16.714886906276494
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|icod-de-los-vinos|922121804|Avda. Chincanayros, 37 (La Mancha) Lcda. Dª. Montserrat Adela Martín Luis Avda. 25 de Abril, 24": null,
+ "tf|icod-de-los-vinos|922810741|C/ Key Muñoz, 3": {
+  "p": [
+   28.3677536,
+   -16.718625
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|icod-de-los-vinos|922816522|C/ San Agustín, 35": {
+  "p": [
+   28.367706065671854,
+   -16.717311420249462
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|icod-de-los-vinos|922121364|C/ San Agustín, 92 Lcdo. D. José Juan Alonso Díaz Paseo las Américas 48, Edificio Tili, Local 5 (Playa San Marcos) - Icod": {
+  "p": [
+   28.369230418765152,
+   -16.714886906276494
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|icod-de-los-vinos|922814362|Carretera General Icod-Guia, 14 (Las Canales)": null,
+ "tf|san-cristobal-de-la-laguna|922258805|C/Arzobispo Elias Yanes, 1 esq. San Lázaro (San Benito) Lcda. Dª. María Elena Carballo Gómez C/ Tabares de Cala, 70": {
+  "p": [
+   28.490340292596212,
+   -16.329775482195636
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|icod-de-los-vinos|922813351|Avda. Francisco de Miranda, 17 Lcdos. D. Tomás de Zárate Martín y Dª. Mª Nieves Zárate Martín C/ Key Muñoz, 3": null,
+ "tf|san-cristobal-de-la-laguna|922258300|Avda. 6 de Diciembre, 16": null,
+ "tf|san-cristobal-de-la-laguna|922259429|C/ Obispo Rey Redondo, 52": {
+  "p": [
+   28.489491,
+   -16.3180318
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922257755|Plaza Junta Suprema, 4 (San Agustín)": {
+  "p": [
+   28.4908274,
+   -16.3190595
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922259812|C/ Obispo Rey Redondo, 48 bajo": null,
+ "tf|san-cristobal-de-la-laguna|922252719|Avda. Lucas Vega, 98 (San Benito)": null,
+ "tf|san-cristobal-de-la-laguna|922253853|C/ Heraclio Sánchez, 13": {
+  "p": [
+   28.486051817489763,
+   -16.315542691460777
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-cristobal-de-la-laguna|922250769|Polígono Padre Anchieta, Blq., 126 frente antigua estación de guaguas Lcda. Dª. Elena Pardillo Delgado Plaza La Catedral Esq. Juan de Vera, 2": null,
+ "tf|san-cristobal-de-la-laguna|922258378|C/ Marqués de Celada, 71 (San Benito)": {
+  "p": [
+   28.4902644,
+   -16.3244732
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922259820|C/ San Juan, 7": {
+  "p": [
+   28.4883352,
+   -16.3169198
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922259711|C/ San Agustín, 9": {
+  "p": [
+   28.4891451,
+   -16.3142755
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922258805|C/Arzobispo Elias Yanes, 1 esq. San Lázaro (San Benito)": {
+  "p": [
+   28.490340292596212,
+   -16.329775482195636
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-cristobal-de-la-laguna|922258531|Avda. de la Trinidad, 9 Lcdo. D. Daniel González Uranga Plaza del Adelantado, 8": {
+  "p": [
+   28.4867421,
+   -16.3159366
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922259230|Plaza Dr. Olivera, 12 ( La Concepción)": {
+  "p": [
+   28.4900824,
+   -16.3208482
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922258716|C/ San Juan, 49": {
+  "p": [
+   28.469499419981343,
+   -16.284242420093076
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-cristobal-de-la-laguna|922257074|C/ Obispo Pérez Cáceres, 67 (Barrio Nuevo)": {
+  "p": [
+   28.4804054,
+   -16.3104152
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|san-cristobal-de-la-laguna|922259514|Plaza La Catedral Esq. Juan de Vera, 2": {
+  "p": [
+   28.4894007,
+   -16.3165119
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|san-cristobal-de-la-laguna|922250769|Polígono Padre Anchieta, Blq., 126 frente antigua estación de guaguas": null,
+ "tf|san-cristobal-de-la-laguna|922252570|C/ Tabares de Cala, 70": {
+  "p": [
+   28.492188,
+   -16.3140419
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922258805|C/Arzobispo Elias Yanes, 1 esq. San Lázaro (San Benito) Lcda. Dª. Laura de la Nuez Ramos - Lcdo. D. Francisco Javier Carlier Fernández Avda. Lucas Vega, 98 (San Benito)": {
+  "p": [
+   28.490340292596212,
+   -16.329775482195636
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-cristobal-de-la-laguna|922253853|C/ Heraclio Sánchez, 13 Lcda. Dª. Mª José González Rodríguez C/ Marqués de Celada, 71 (San Benito)": {
+  "p": [
+   28.486051817489763,
+   -16.315542691460777
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|san-cristobal-de-la-laguna|922258970|C/ Hermano Pedro, 2 - Barrio Nuevo": {
+  "p": [
+   28.481175909648044,
+   -16.31234813136754
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|taco|922820073|Avda. Libertad,11 - frente Mitsubishi Los Majuelos": null,
+ "tf|taco|922610196|Nivaria Esq. Ctra. Gral. Del Sur (Taco)": null,
+ "tf|taco|922611183|Avda. El Cardonal, 12 (Taco) Lcdos. Dª. Cristina P. Dguez. Rguez-D. Humberto J. Dguez. Rguez. Avda. Libertad,11 - frente Mitsubishi Los Majuelos": null,
+ "tf|taco|922612583|Ctra. Del Rosario, 28 (Taco)": null,
+ "tf|taco|922537887|Avda. San Matías, 41 (Taco)": null,
+ "tf|taco|922614559|Avda. Tincer, nº 25 (Tincer) Lcda. Dª. Carmen Nieves Estrella Gil Avda. Los Majuelos, Nº 63 (rotonda mercadona)": {
+  "p": [
+   28.4434544,
+   -16.3040704
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922614748|C/ Moisés Alberto, 1 (Taco)": {
+  "p": [
+   28.448437,
+   -16.2983075
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922894108|Carretera General del Sur, 15 A Local B-Izqdo. - El Rosarito": {
+  "p": [
+   28.443146,
+   -16.3011011
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922611183|Avda. El Cardonal, 12 (Taco)": null,
+ "tf|taco|922614559|Avda. Tincer, nº 25 (Tincer)": {
+  "p": [
+   28.4434544,
+   -16.3040704
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922820073|Avda. Libertad,11 - frente Mitsubishi Los Majuelos Lcdo. D. David Paredes García Avda. San Matías, 41 (Taco)": null,
+ "tf|taco|922611901|Avda. Los Majuelos, Nº 63 (rotonda mercadona)": null,
+ "tf|taco|922614748|C/ Moisés Alberto, 1 (Taco) Lcdos. D. Antonio Fernández López - Dª. Irene Criado Pérez Avda. El Cardonal, 12 (Taco)": {
+  "p": [
+   28.448437,
+   -16.2983075
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valle-guerra-bajamar-tejina-tegueste|922541546|C/ El Casino, 37 (Tegueste) Lcda. Dª. Laura Berástegui Guigou Carretera Tejina-Tacoronte, 157 (Valle de Guerra)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922541361|C/ El Carmen, 8 (Tegueste)": {
+  "p": [
+   28.522311828750084,
+   -16.337904362673676
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|valle-guerra-bajamar-tejina-tegueste|922540102|C/. Arriba, 9 (Tejina)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922540635|Carretera General, 125 (Bajamar)": null,
+ "tf|taco|922820073|Avda. Libertad,11 - frente Mitsubishi Los Majuelos Lcda. Dª. María Dolores Gracia Pimienta Avda. Tincer, nº 25 (Tincer)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922893262|Carretera Gral. La Laguna a Punta Hidalgo, 12, Local Izqdo - Pedro Alvarez (Tegueste)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922545787|Carretera Gral. El Socorro nº 134 (Tegueste) Lcdo. D. Juan Antonio Méndez Alonso Avda. de Milán, 16 (Tejina)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922150560|Calle Lomo Solís, 8 (Valle Guerra)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922541546|C/ El Casino, 37 (Tegueste)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922540115|C/ Felipe del Castillo, 42 - La Castellana (Tejina)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922540115|C/ Felipe del Castillo, 42 - La Castellana (Tejina) Lcda. Dª. Virginia Isabel Dorta Martín Carretera Gral. La Laguna a Punta Hidalgo, 12, Local Izqdo - Pedro Alvarez (Tegueste)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922545787|Carretera Gral. El Socorro nº 134 (Tegueste)": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922542553|Avda. de Milán, 16 (Tejina)": {
+  "p": [
+   28.5369803,
+   -16.3608409
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valle-guerra-bajamar-tejina-tegueste|922272056|Carretera Tejina-Tacoronte, 157 (Valle de Guerra)": null,
+ "tf|puerto-de-la-cruz|922388967|Plaza del Charco": {
+  "p": [
+   28.4159912,
+   -16.5507658
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|puerto-de-la-cruz|922380413|C/ Pozo S/N Edificio Principado": null,
+ "tf|valle-guerra-bajamar-tejina-tegueste|922542553|Avda. de Milán, 16 (Tejina) Lcdo. D. Jorge Jesús Siverio Rosado Calle Lomo Solís, 8 (Valle Guerra)": {
+  "p": [
+   28.5369803,
+   -16.3608409
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|puerto-de-la-cruz|922384264|C/ San Felipe, 9 Lcdo. D. Santiago Afonso Carrillo Paseo San Telmo, 4": {
+  "p": [
+   28.4167994,
+   -16.5520461
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|valle-guerra-bajamar-tejina-tegueste|922272056|Carretera Tejina-Tacoronte, 157 (Valle de Guerra) Lcdas. Dª. Luisa S. Arbelo Capote - Dª. Patricia Rodríguez Arbelo C/. Arriba, 9 (Tejina)": null,
+ "tf|puerto-de-la-cruz|922380810|C/ Valois, 24": {
+  "p": [
+   28.4150699,
+   -16.5455761
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|puerto-de-la-cruz|922382222|Avda. Marqués V. del Prado-local 17-18 (antigua Ctra. Botánico)": {
+  "p": [
+   28.4135508,
+   -16.53845
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|puerto-de-la-cruz|922381926|Carretera de las Dehesas Edf. Las Dehesas-fase A-local-2": null,
+ "tf|puerto-de-la-cruz|922380406|Avda. Venezuela, 4 Edicifio Bahamas": {
+  "p": [
+   28.4178091,
+   -16.5436119
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|puerto-de-la-cruz|922385620|C/ El Peñón, 15 A (Bajo el Hotel Valle Orotava)": null,
+ "tf|puerto-de-la-cruz|922373192|Camino Cordobés, 85 - La Vera Lcda. Dña. Carolina Hernández Méndez C/ San Juan, 14": {
+  "p": [
+   28.398906213843084,
+   -16.554462435391173
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|puerto-de-la-cruz|922381789|Avda Hermanos Fdez Perdigón, s/n Edif. Laurel (Frente a Estación Guaguas, junto a Hiperdino)": null,
+ "tf|puerto-de-la-cruz|922384414|C/ Cólogan, 14": {
+  "p": [
+   28.415804231114095,
+   -16.53778932655306
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|puerto-de-la-cruz|922386854|Carretera General La Asomada,72": null,
+ "tf|puerto-de-la-cruz|922388967|Plaza del Charco Lcdo. D. Agustín Cabrera Hilaszek C/ Pozo S/N Edificio Principado": {
+  "p": [
+   28.4159912,
+   -16.5507658
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|puerto-de-la-cruz|922374978|C/ R.Benito Rodríguez Ríos Urb. El Tope": null,
+ "tf|puerto-de-la-cruz|922382003|Avda. Betancourt y Molina, 21": null,
+ "tf|puerto-de-la-cruz|922382222|Avda. Marqués V. del Prado-local 17-18 (antigua Ctra. Botánico) Lcdo. D. Agustín Cabrera Hilaszek C/ Pozo S/N Edificio Principado": {
+  "p": [
+   28.4135508,
+   -16.53845
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|puerto-de-la-cruz|922374978|C/ R.Benito Rodríguez Ríos Urb. El Tope Lcda. Dª. Dolores de Armas Alonso C/ Bencomo, 6 - Punta Brava (Frente al Loro Parque)": null,
+ "tf|puerto-de-la-cruz|922383925|Paseo San Telmo, 4": null,
+ "tf|puerto-de-la-cruz|922380006|C/ Bencomo, 6 - Punta Brava (Frente al Loro Parque)": {
+  "p": [
+   28.41041,
+   -16.5643138
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922710698|C/ Telefónica, 3 Edf. Las Eras local,1 -Los Olivos - Adeje-junto Hipermercado y Restaurante Chino Lcdas. Dª. R. Hernández Rodríguez - Dª. Mª J. Hernández Rodríguez Avda. San Martín de Porres, 1 (Cabo Blanco)": {
+  "p": [
+   28.1201671,
+   -16.7320673
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922719048|C/ Ernesto Sarti,12-C.C. Río Center-Local 15-16 (Costa de Adeje)": null,
+ "tf|adeje-y-arona|922107040|Avda. V Centenario, nº 2, Playa de Las Américas (Debajo del Magma)": {
+  "p": [
+   28.06815,
+   -16.7282027
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922786019|Ctra. Gral. TF-652, Nº 81 (Las Rosas) Lcda. Dª. Maritza Isabel Pérez Romero C/ La Milagrosa, nº 5 (Tijoco Bajo).": null,
+ "tf|adeje-y-arona|922787484|Avda. Juan Carlos I, local 1, ext. Hotel Gran Arona": null,
+ "tf|adeje-y-arona|922740584|c/ El Aljibe, nº 11, locales 2, 3 y 4 (Playa Paraiso).": {
+  "p": [
+   28.122676329399898,
+   -16.773720940025484
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922765716|Ctra. General TF-28, nº 133 (Valle San Lorenzo).": null,
+ "tf|adeje-y-arona|922748010|Avda. Palm Mar, 60, Edif. Cape Salema, local 7 (El Palm Mar).": {
+  "p": [
+   28.0245524040219,
+   -16.701007422672884
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922740701|C/ Agustín Millares, 4 - Armeñime": {
+  "p": [
+   28.1282499,
+   -16.7564728
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922722139|Carretera General Buzanada-Aldea Blanca, 24 (Buzanada)": null,
+ "tf|adeje-y-arona|822146430|Urb. Barranco del Inglés (Adeje) Junto a la BP de la Cooperativa San Sebastián": null,
+ "tf|adeje-y-arona|922892240|Avda. de Ayyo, 75 Local 4 - Residencial Las Torres. Frente Gasolinera Shell Los Olivos (ADEJE)": {
+  "p": [
+   28.12327461722687,
+   -16.739340876804892
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922892764|Avda. Austria, 40 Malibú Park, salida 74 frente Aqualand. Costa Adeje (San Eugenio Alto) Lcda. Dª. Gádor Amelia Callejón Callejón Avda. Rafael Puig Lluvina, 1-C.C. Gala frente Verónicas Anexo Mcdonalds (Playa Las Américas).": null,
+ "tf|adeje-y-arona|922739966|C/ Cañada Blanca, 1A (Parque La Reina) Arona.": null,
+ "tf|adeje-y-arona|822777472|Avda. Europa S/N Complejo Oasis, salida 74, junto bar toby jug, S.Eugenio Alto-Adeje": {
+  "p": [
+   28.081768,
+   -16.7266819
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|adeje-y-arona|822770071|C/ El Horno, 4 (Cabo Blanco)": null,
+ "tf|adeje-y-arona|922730833|C/ La Dehesa, 2, Guargacho, Arona Lcda. Dª. Raquel Olcina Rodríguez C/ Dublin, 1, junto Gasolinera Cepsa El Rodeo (cerca C.C. Gran Sur) Fañabé Alto. Adeje.": {
+  "p": [
+   28.0333794,
+   -16.6392219
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922752164|C/ Bulevar Chajofe, 6 (Los Cristianos)": {
+  "p": [
+   28.0539629,
+   -16.7143631
+  ],
+  "confianza": "alta",
+  "origen": "osm-telefono"
+ },
+ "tf|adeje-y-arona|922690533|Avda. de Guaza, nº 69 (Guaza) (Junto a la gasolinera BP 24 Horas)": {
+  "p": [
+   28.0466846,
+   -16.6786619
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922716585|C/ El Drago S/N Complejo Lagos de Miraverde (Miraverde)": null,
+ "tf|adeje-y-arona|922898837|C/ Londres, C.C. Playa Fañabé, 59 frente Sol Sun Beach junto Burger King Playa Fañabé (Adeje).": null,
+ "tf|adeje-y-arona|922749207|C/ Armiche (Tinguafaya 7) bajo, puerta 45, Edif. Pueblo Estefanía (Chayofa-Arona)": null,
+ "tf|adeje-y-arona|922794428|Avda. Santiago Puig Aptos. Colón (Playa las Américas)": null,
+ "tf|adeje-y-arona|922790847|Avenida de la Habana, 2 (Los Cristianos) Lcda. Dª. Patricia Martorell Dorta Avda. Bruselas, 20 C.C. Fañabé Plaza-Costa de Adeje-Playa Fañabé (frente al Hotel Jacaranda)": null,
+ "tf|adeje-y-arona|922797764|Avenida de Suecia, nº 15, Local 1 (Los Cristianos)": {
+  "p": [
+   28.051991933371767,
+   -16.71845591282269
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922875849|Avda. Arquitecto Gómez Cuesta, 4 Playa Las Américas (Frente al Hotel Gala)": {
+  "p": [
+   28.0660532,
+   -16.7298109
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|la-orotava-los-realejos|922331855|C/ Los Hoyos, 9 (Barrio San Antonio) LA OROTAVA": {
+  "p": [
+   28.381789786818185,
+   -16.532950417419354
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|la-orotava-los-realejos|922333777|C/ Camino del Guanche, 4 Los Pinos-La Florida (LA OROTAVA)": null,
+ "tf|san-miguel-y-granadilla|922177213|Avenida José Miguel Galván Bello, 34 El Médano (Granadilla)": null,
+ "tf|la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal|922585200|C/ San Cristóbal, 43 Ravelo (El Sauzal)": null,
+ "tf|san-cristobal-de-la-laguna|922258531|Avda. de la Trinidad, 9": {
+  "p": [
+   28.4867421,
+   -16.3159366
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922257039|Plaza del Adelantado, 8": {
+  "p": [
+   28.4878815,
+   -16.3131767
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|puerto-de-la-cruz|922384264|C/ San Felipe, 9": {
+  "p": [
+   28.4167994,
+   -16.5520461
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|puerto-de-la-cruz|922373192|Camino Cordobés, 85 - La Vera": {
+  "p": [
+   28.398906213843084,
+   -16.554462435391173
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922786019|Ctra. Gral. TF-652, Nº 81 (Las Rosas)": null,
+ "tf|adeje-y-arona|922710698|C/ Telefónica, 3 Edf. Las Eras local,1 -Los Olivos - Adeje-junto Hipermercado y Restaurante Chino": {
+  "p": [
+   28.1201671,
+   -16.7320673
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922892764|Avda. Austria, 40 Malibú Park, salida 74 frente Aqualand. Costa Adeje (San Eugenio Alto)": null,
+ "tf|puerto-de-la-cruz|922384287|C/ San Juan, 14": {
+  "p": [
+   28.4163143,
+   -16.5498094
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922163943|C/ La Milagrosa, nº 5 (Tijoco Bajo).": null,
+ "tf|adeje-y-arona|922730833|C/ La Dehesa, 2, Guargacho, Arona": {
+  "p": [
+   28.0333794,
+   -16.6392219
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922075488|C/ Dublin, 1, junto Gasolinera Cepsa El Rodeo (cerca C.C. Gran Sur) Fañabé Alto. Adeje.": {
+  "p": [
+   28.089906663881052,
+   -16.728087049934064
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922720280|Avda. San Martín de Porres, 1 (Cabo Blanco)": null,
+ "tf|adeje-y-arona|922717987|Avda. Bruselas, 20 C.C. Fañabé Plaza-Costa de Adeje-Playa Fañabé (frente al Hotel Jacaranda)": {
+  "p": [
+   28.094815687672458,
+   -16.73859999221977
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922790847|Avenida de la Habana, 2 (Los Cristianos)": {
+  "p": [
+   28.0517134,
+   -16.7214373
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922896000|Avda. Rafael Puig Lluvina, 1-C.C. Gala frente Verónicas Anexo Mcdonalds (Playa Las Américas).": {
+  "p": [
+   28.0662392,
+   -16.7313402
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ }
+}

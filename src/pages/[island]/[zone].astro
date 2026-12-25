@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Buscador from '../../components/Finder.astro';
+import Dia from '../../components/Day.astro';
+import SinDatos from '../../components/NoData.astro';
+import { COMPILADO, DATOS, ISLAS, calendario, conDatos, deZona, farmacia, ruta, type Zona } from '../../lib/data';
+import { horario, porFarmacia, telefono } from '../../lib/card';
+import { corto, diaGuardia, largo, sumar } from '../../lib/time';
+export const getStaticPaths = () => ISLAS.flatMap((i) => i.zonas.map((z) => ({ params: { island: i.slug, zone: z.slug }, props: { i, z } })));
+const { i, z } = Astro.props;
+const util = conDatos(z), T = deZona(z), hoy = diaGuardia(COMPILADO - 3 * 36e5), manana = sumar(hoy, 1);
+const del = (d: string) => T.filter((t) => diaGuardia(t.i) === d);
+const cal = util ? calendario(z) : [], farmacias = DATOS.farmacias.filter((f) => f.isla === z.isla && f.zona === z.nombre);
+const loc = T.some((t) => t.m === 'localizada'), noche = T.some((t) => t.m === '24h' || t.m === 'localizada');
+const centro = (x: Zona) => { const q = DATOS.farmacias.filter((f) => f.lat && f.isla === x.isla && f.zona === x.nombre); return q.length ? [q.reduce((s, f) => s + f.lat!, 0) / q.length, q.reduce((s, f) => s + f.lon!, 0) / q.length] : null; };
+const c = centro(z), otras = i.zonas.filter((x) => x !== z);
+const cerca = c ? otras.map((x) => ({ x, p: centro(x) })).filter((o) => o.p).sort((a, b) => Math.hypot(a.p![0]! - c[0]!, a.p![1]! - c[1]!) - Math.hypot(b.p![0]! - c[0]!, b.p![1]! - c[1]!)).slice(0, 5).map((o) => o.x) : otras.slice(0, 8);
+const corta = z.nombre.length > 40 ? z.nombre.split(',').slice(0, 2).join(', ') + ' y alrededores' : z.nombre;
+---
+<Base titulo={`Farmacia de guardia en ${corta} hoy${z.nombre === i.nombre ? '' : ` | ${i.nombre}`}`} descripcion={util ? `Farmacia de guardia en ${corta} (${i.nombre}): turnos de hoy, mañana y todo el mes, con horario, teléfono, dirección y cómo llegar.` : `Dónde consultar la farmacia de guardia en ${corta} (${i.nombre}).`} h1={`Farmacia de guardia en ${z.nombre}`} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }]} noindex={!util}>
+  {util ? <>
+    <Buscador isla={i.nombre} zona={z.nombre}><Fragment slot="titulo">Guardias del {largo(hoy)}</Fragment>
+      {del(hoy).length ? <Dia turnos={del(hoy)} /> : <p>No constan turnos para este día. Consulta la <a href={i.fuente.url}>fuente oficial</a>.</p>}
+      {del(manana).length > 0 && <><h2 class="mt-7 mb-3.5">Guardias del {largo(manana)}</h2><Dia turnos={del(manana)} /></>}
+    </Buscador>
+    <section class="texto mt-12"><h2>Cómo funciona la guardia en {corta}</h2>
+      <p>{noche ? 'Hay guardia también por la noche.' : 'En esta zona no consta guardia nocturna.'} {loc ? 'Cuando es localizada, la farmacia puede estar cerrada: llama antes de ir y te atenderán.' : ''} El turno empieza a las 9:00, así que de madrugada sigue de guardia la farmacia del día anterior.</p></section>
+    <section class="mt-10"><h2>Calendario de guardias</h2>
+      <table class="tabla mt-3"><thead><tr><th scope="col">Día</th><th scope="col">Farmacia y horario</th></tr></thead><tbody>
+        {cal.map(([d, t]) => <tr data-fecha={d}><th scope="row" class="whitespace-nowrap"><time datetime={d}>{corto(d)}</time></th><td>{porFarmacia(t).map((g) => <p><a href={ruta(`/farmacia/${g[0]!.f}/`)}>{farmacia(g[0]!.f).n}</a>, {farmacia(g[0]!.f).dir}. <span class="text-(--soft)">{g.map(horario).join('; ')}</span></p>)}</td></tr>)}
+      </tbody></table></section>
+    <section class="mt-10"><h2>Farmacias con guardias en la zona</h2><ul class="mt-3 grid gap-3 sm:grid-cols-2">{farmacias.map((f) => <li><a href={ruta(`/farmacia/${f.id}/`)}>{f.n}</a><br />{f.dir}{f.tel && ` · ${telefono(f.tel)}`}</li>)}</ul></section>
+    <p class="mt-6 text-sm text-(--soft)">Fuente: <a href={i.fuente.url}>{i.fuente.nombre}</a>.</p>
+  </> : <SinDatos lugar={z.nombre} fuente={i.fuente} />}
+  {cerca.length > 0 && <section class="mt-12"><h2>{c ? 'Zonas cercanas' : `Otras zonas de ${i.nombre}`}</h2><ul class="mt-3 flex flex-wrap gap-x-6">{cerca.map((x) => <li><a class="inline-block py-1.5" href={ruta(`/${i.slug}/${x.slug}/`)}>{x.nombre}</a></li>)}</ul></section>}
+</Base>

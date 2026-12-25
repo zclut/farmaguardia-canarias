@@ -1,0 +1,9 @@
+---
+// Guardias de un día con horas absolutas, para el HTML estático.
+import type { Turno } from '../lib/types';
+import { farmacia, ruta } from '../lib/data';
+import { porFarmacia, tarjeta } from '../lib/card';
+interface Props { turnos: Turno[] }
+const g = porFarmacia(Astro.props.turnos).sort((a, b) => farmacia(a[0]!.f).zona.localeCompare(farmacia(b[0]!.f).zona, 'es'));
+---
+<ul class="grid gap-3.5" set:html={g.map((t) => tarjeta(farmacia(t[0]!.f), t, { base: ruta('') })).join('')} />

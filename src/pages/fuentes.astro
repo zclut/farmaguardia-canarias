@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { FUENTES, ISLAS, conDatos } from '../lib/data';
+---
+<Base titulo="De dónde salen los turnos | Farmacias de guardia en Canarias" descripcion="Fuentes oficiales de las farmacias de guardia en Canarias, cobertura por isla y límites de los datos." h1="Fuentes y cobertura" migas={[{ nombre: 'Fuentes', ruta: '/fuentes/' }]}>
+  <div class="texto">
+    <p>Las guardias las organizan dos colegios profesionales, uno por provincia:</p>
+    <ul>{Object.values(FUENTES).map((f) => <li><a href={f.url}>{f.nombre}</a></li>)}</ul>
+    <h2>Cobertura actual</h2>
+    <table class="tabla"><thead><tr><th scope="col">Isla</th><th scope="col">Zonas con turnos</th></tr></thead><tbody>{ISLAS.map((i) => <tr><th scope="row">{i.nombre}</th><td>{i.zonas.filter(conDatos).length} de {i.zonas.length}</td></tr>)}</tbody></table>
+    <h2>Límites</h2>
+    <ul><li>Un turno puede cambiar a última hora. Llama antes de salir.</li><li>Si un dato no es seguro, no lo mostramos y enlazamos a la fuente oficial.</li><li>Parte de las posiciones se calculan a partir de la dirección y son aproximadas.</li></ul>
+    <h2>Mapas</h2>
+    <p>Cartografía del <a href="https://www.ign.es/">Instituto Geográfico Nacional</a> (CC BY 4.0). Posiciones contrastadas con CartoCiudad y con datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</p>
+  </div>
+</Base>

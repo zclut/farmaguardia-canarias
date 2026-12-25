@@ -1,0 +1,10 @@
+---
+interface Props { lugar: string; fuente: { nombre: string; url: string } }
+const { lugar, fuente } = Astro.props;
+---
+<div class="vacio">
+  <h2>No tenemos turnos confirmados de {lugar}</h2>
+  <p class="my-2">Preferimos no mostrar un dato que pueda ser erróneo. Consulta la fuente oficial:</p>
+  <p><a class="font-bold" href={fuente.url}>{fuente.nombre}</a></p>
+  <p class="mt-2">Emergencias: <b>112</b></p>
+</div>

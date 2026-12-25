@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COMPILADO, DATOS, ISLAS, ruta } from '../../lib/data';
+import { destino, horario, telefono } from '../../lib/card';
+import { diaGuardia, largo } from '../../lib/time';
+export const getStaticPaths = () => DATOS.farmacias.map((f) => ({ params: { slug: f.id }, props: { f } }));
+const { f } = Astro.props;
+const i = ISLAS.find((x) => x.nombre === f.isla)!, z = i.zonas.find((x) => x.nombre === f.zona)!;
+const T = DATOS.turnos.filter((t) => t.f === f.id && t.e > COMPILADO);
+const ld = [{ '@context': 'https://schema.org', '@type': 'Pharmacy', name: f.n, url: new URL(Astro.url.pathname, Astro.site).href, address: { '@type': 'PostalAddress', streetAddress: f.dir, addressRegion: 'Canarias', addressCountry: 'ES', ...(z.municipios.length === 1 && { addressLocality: z.municipios[0] }) }, ...(f.tel && { telephone: `+34${f.tel}` }), ...(f.lat && f.conf !== 'media' && { geo: { '@type': 'GeoCoordinates', latitude: f.lat, longitude: f.lon } }) }];
+---
+<Base titulo={`${f.n}, ${z.nombre.split(',')[0]} | Guardias`} descripcion={`${f.n}, ${f.dir} (${z.nombre}, ${i.nombre}). Teléfono, cómo llegar y próximas guardias.`} h1={f.n} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }, { nombre: f.n, ruta: `/farmacia/${f.id}/` }]} ld={ld} noindex={!T.length}>
+  <p>{f.dir}. {z.nombre}, {i.nombre}.</p>
+  {f.tel && <p>Teléfono: <a href={`tel:+34${f.tel}`}>{telefono(f.tel)}</a></p>}
+  <div class="acciones max-w-md">{f.tel && <a class="boton" href={`tel:+34${f.tel}`}>Llamar</a>}<a class="boton principal" href={`https://www.google.com/maps/dir/?api=1&destination=${destino(f)}`}>Cómo llegar</a></div>
+  {f.conf === 'media' || !f.lat ? <p class="mt-3 text-sm text-(--soft)">No hemos podido confirmar su posición exacta. Comprueba el destino en el navegador.</p> : null}
+  <section class="mt-9"><h2>Próximas guardias</h2>
+    {T.length ? <ul class="mt-3">{T.map((t) => <li class="border-b border-(--line) py-2"><b>{largo(diaGuardia(t.i))}</b>, {horario(t)}{t.t && t.t !== f.tel && `. Teléfono de guardia: ${telefono(t.t)}`}</li>)}</ul> : <p class="mt-2">No constan más guardias en los turnos publicados.</p>}
+  </section>
+  <p class="mt-6"><a href={ruta(`/${i.slug}/${z.slug}/`)}>Ver todas las guardias de {z.nombre}</a></p>
+  <p class="mt-2 text-sm text-(--soft)">Fuente: <a href={i.fuente.url}>{i.fuente.nombre}</a>. Llama para confirmar.</p>
+</Base>

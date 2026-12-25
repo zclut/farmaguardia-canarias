@@ -1,0 +1,127 @@
+# Updates the duty shifts and deploys the site to GitHub Pages. Setup steps: README.md
+# To stop using a source, set its PERMISO_... to "no" below.
+name: Update and deploy
+on:
+  push:
+    branches: [main]
+  schedule: # UTC; GitHub may delay it. The browser works out the shift change.
+    - cron: '23 5 * * *'
+    - cron: '23 17 25-31 * *' # second check for next month's shifts at month end
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Download again the PDFs already cached
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write # save the validated shifts
+      issues: write # report doubtful data
+      pages: read
+    env:
+      # Authorisation confirmed by the maintainer on 2026-12-26
+      PERMISO_COFTF: si
+      PERMISO_COFLP: si
+      CONTACTO: ${{ vars.CONTACTO || format('{0}/{1}', github.server_url, github.repository) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+      - name: Restore previous downloads
+        if: env.PERMISO_COFTF == 'si' || env.PERMISO_COFLP == 'si'
+        uses: actions/cache@v6
+        with:
+          path: downloads
+          key: downloads-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: downloads-
+
+      - name: Download Santa Cruz de Tenerife
+        id: coftf
+        if: env.PERMISO_COFTF == 'si' && github.event_name != 'push'
+        continue-on-error: true # on failure, the previous shifts are kept
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          # On Mondays, download everything again to catch corrections
+          if [ "$FORCE" = true ] || { [ "$(date -u +%u)" = 1 ] && [ "$(date -u +%H)" -lt 12 ]; }; then set -- --forzar; fi
+          node scripts/download-tenerife.mjs "$@"
+
+      - name: Download Las Palmas
+        id: coflp
+        if: env.PERMISO_COFLP == 'si' && github.event_name != 'push'
+        continue-on-error: true
+        run: DIAS=40 node scripts/download-las-palmas.mjs
+
+      - name: Parse and validate
+        id: data
+        if: (env.PERMISO_COFTF == 'si' || env.PERMISO_COFLP == 'si') && github.event_name != 'push'
+        run: node scripts/build-data.mjs
+
+      - name: Report doubtful data
+        if: always() && steps.data.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Avisos en los turnos de guardia
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOMES: ${{ steps.coftf.outcome }} ${{ steps.coflp.outcome }} ${{ steps.data.outcome }}
+        run: |
+          touch report.md
+          case "$OUTCOMES" in *failure*) echo "- Ha fallado la descarga o la lectura de una fuente (Tenerife, Las Palmas, validación: $OUTCOMES). Se conservan los turnos anteriores que sigan vigentes." >> report.md;; esac
+          if [ -s local/report.txt ]; then sed 's/^/- /' local/report.txt >> report.md; fi
+          num=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ ! -s report.md ]; then
+            [ -z "$num" ] || gh issue close "$num" --comment "Resuelto: la última lectura no da avisos."
+          elif [ -z "$num" ]; then
+            gh issue create --title "$TITLE" --body-file report.md
+          elif [ "$(gh issue view "$num" --json body --jq .body)" != "$(cat report.md)" ]; then
+            gh issue edit "$num" --body-file report.md
+            gh issue comment "$num" --body "Los avisos han cambiado: $RUN_URL"
+          fi
+
+      - uses: actions/configure-pages@v6
+        id: pages
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Commit the new shifts
+        # A commit made here does not trigger another run, so this same run deploys it
+        if: steps.data.outputs.cambia == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Update duty shifts"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

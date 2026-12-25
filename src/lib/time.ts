@@ -1,0 +1,16 @@
+// Todo se calcula en hora canaria, aunque el dispositivo esté en otra zona horaria.
+const TZ = 'Atlantic/Canary';
+const fDia = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
+const fHora = new Intl.DateTimeFormat('es', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
+const fLargo = new Intl.DateTimeFormat('es', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+const fCorto = new Intl.DateTimeFormat('es', { timeZone: 'UTC', weekday: 'short', day: 'numeric' });
+const fSello = new Intl.DateTimeFormat('es', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
+
+export const dia = (t: number) => fDia.format(t);
+export const sumar = (d: string, n: number) => new Date(Date.parse(d + 'T12:00Z') + n * 864e5).toISOString().slice(0, 10);
+export const hora = (t: number) => fHora.format(t).replace(/^0(\d)/, '$1');
+export const largo = (d: string) => fLargo.format(Date.parse(d + 'T12:00Z'));
+export const corto = (d: string) => fCorto.format(Date.parse(d + 'T12:00Z'));
+export const sello = (t: number) => fSello.format(t);
+/** Día de guardia: lo que empieza de madrugada pertenece al turno de la víspera. */
+export const diaGuardia = (i: number) => dia(i - 6 * 36e5);

@@ -1,0 +1,78 @@
+<div align="center">
+
+<img src="public/icon.svg" width="88" alt="">
+
+# Farmacias de guardia · Canarias
+
+**Find the on-duty pharmacy near you in the eight Canary Islands, and how to get there.**
+
+[![Update and deploy](https://github.com/zclut/farmaguardia-canarias/actions/workflows/deploy.yml/badge.svg)](https://github.com/zclut/farmaguardia-canarias/actions/workflows/deploy.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-075fa6)](LICENSE)
+[![Astro 7](https://img.shields.io/badge/Astro-7-ffcc00)](https://astro.build/)
+
+[**Open the site**](https://zclut.github.io/farmaguardia-canarias/) · [Data sources](docs/sources.md) · [Report an error](https://github.com/zclut/farmaguardia-canarias/issues)
+
+<img src="docs/images/desktop.png" width="860" alt="On-duty pharmacies in La Orotava and Los Realejos, next to a map with the pharmacy's position">
+
+</div>
+
+> [!IMPORTANT]
+> Shifts can change: always call the pharmacy before you go. This is an independent project, not affiliated with any pharmacists' association. In an emergency, call **112**.
+
+## On your phone
+
+| Choose your island | Use your location | Dark mode |
+|:---:|:---:|:---:|
+| <img src="docs/images/mobile-home.png" width="250" alt="Home page with the island and zone selectors"> | <img src="docs/images/mobile-near.png" width="250" alt="Pharmacies in Gran Canaria sorted by distance"> | <img src="docs/images/mobile-dark.png" width="250" alt="Zone page in dark mode"> |
+
+## Features
+
+- **On duty now**, today, tomorrow or on any published date, with the time each shift ends.
+- **Sorted by distance.** Your location never leaves your device.
+- **Call or get directions** in one tap, plus a map you can zoom and move.
+- **Works offline.** Install it as an app; it shows the last saved shifts and their date.
+- **Updates itself** every day with GitHub Actions.
+- **No guessing.** Data that fails validation is not shown; the site links to the official source instead.
+- **No cookies, no analytics.**
+
+Built with Astro, TypeScript, Tailwind CSS and Leaflet.
+
+## Development
+
+Requires [pnpm](https://pnpm.io/), which downloads the project's Node version by itself.
+
+| Command | What it does |
+|---|---|
+| `pnpm install` | Installs the dependencies |
+| `pnpm start` | Builds the site and serves it at `http://localhost:4321` |
+| `pnpm dev` | Development server |
+| `pnpm update-shifts` | Downloads, parses and validates the shifts. Warnings go to `local/report.txt` |
+| `pnpm test` | Tests for the PDF parser and the validation |
+| `pnpm e2e` | Browser tests in Chrome. Run `pnpm start` first |
+| `pnpm build` | Type-checks and builds into `dist/`. Only includes sources with `PERMISO_COFTF=si` or `PERMISO_COFLP=si` |
+
+## Structure
+
+| Folder | Contents |
+|---|---|
+| `src/` | The site |
+| `scripts/` | Download, parsing and validation |
+| `data/` | Latest validated shifts and map positions |
+| `docs/sources.md` | Data sources and their terms (in Spanish) |
+| `prototype/` | Early design, with fictional data |
+| `tests/` | Browser tests |
+
+## Deployment
+
+The `Update and deploy` workflow publishes to GitHub Pages. In **Settings > Pages**, set **Source** to **GitHub Actions**.
+
+- It runs on every push to `main` and once a day. At the end of the month it checks twice a day for next month's shifts.
+- It overwrites `data/shifts.json` with the shifts still in force.
+- If a zone fails, its previous shifts are kept until the dates they covered.
+- Doubtful data opens an issue, which closes once resolved.
+
+`SITE_URL` and `BASE_PATH` set the address and subfolder. The workflow fills them in. Downloads identify themselves with the repository address, or with the `CONTACTO` repository variable if you set one.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data is not: see [NOTICE.md](NOTICE.md).

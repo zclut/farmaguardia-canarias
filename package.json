@@ -1,0 +1,41 @@
+{
+  "name": "farmaguardia-canarias",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update-shifts": "pnpm download; pnpm data",
+    "download": "PERMISO_COFTF=si node scripts/download-tenerife.mjs; PERMISO_COFLP=si node scripts/download-las-palmas.mjs",
+    "data": "PERMISO_COFTF=si PERMISO_COFLP=si node scripts/build-data.mjs",
+    "dev": "PERMISO_COFTF=si PERMISO_COFLP=si astro dev --port 4321",
+    "start": "PERMISO_COFTF=si PERMISO_COFLP=si astro build && astro preview --port 4321",
+    "build": "astro check && astro build",
+    "test": "node --test scripts/*.test.mjs",
+    "e2e": "playwright test",
+    "demo": "node prototype/demo.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.5",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^6.0.3"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "download"
+    }
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "leaflet": "^1.9.4",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "packageManager": "pnpm@11.8.0",
+  "license": "MIT"
+}

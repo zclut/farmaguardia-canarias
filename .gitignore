@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Raw downloads. The validated shifts are in data/
+downloads/
+local/
+.astro/
+test-results/
+.env*
+.DS_Store

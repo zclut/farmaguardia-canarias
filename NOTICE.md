@@ -1,6 +1,6 @@
 # Data and third-party notices
 
-The MIT licence covers only the code in this repository. The data has its own terms.
+The [licence](LICENSE) covers only the code in this repository. The data has its own terms.
 
 | Content | Source | Terms |
 |---|---|---|

@@ -1,21 +1,49 @@
-MIT License
+Copyright (c) 2026 zclut. All rights reserved.
 
-Copyright (c) 2026 zclut
+ENGLISH
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The source code in this repository is published so that anyone can read it.
+It is not open source.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may copy, modify, publish, distribute, sell or deploy this code, in whole
+or in part, only with prior written authorisation from the copyright holder.
+To request it, open an issue and wait for a written reply:
+https://github.com/zclut/farmaguardia-canarias/issues
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+An authorisation covers only the person, the use and the period it states.
+
+This licence does not limit:
+- the rights that the GitHub Terms of Service give to GitHub users, such as
+  viewing and forking a public repository within GitHub;
+- the uses that the law allows without authorisation;
+- the rights already granted for earlier versions published under the MIT
+  License;
+- the terms of third-party software and data. See NOTICE.md.
+
+The software is provided "as is", without warranty of any kind. To the extent
+permitted by law, the copyright holder is not liable for any claim or damage
+arising from the software or its use.
+
+ESPAÑOL
+
+El código de este repositorio se publica para que cualquiera pueda leerlo.
+No es software de código abierto.
+
+Solo se puede copiar, modificar, publicar, distribuir, vender o desplegar este
+código, entero o en parte, con autorización previa y por escrito del titular.
+Para pedirla, abre una incidencia y espera una respuesta por escrito:
+https://github.com/zclut/farmaguardia-canarias/issues
+
+La autorización cubre solo a la persona, el uso y el plazo que indique.
+
+Esta licencia no limita:
+- los derechos que los Términos de Servicio de GitHub dan a sus usuarios, como
+  ver un repositorio público y bifurcarlo dentro de GitHub;
+- los usos que la ley permite sin autorización;
+- los derechos ya concedidos sobre las versiones anteriores publicadas con la
+  licencia MIT;
+- las condiciones del software y los datos de terceros. Consulta NOTICE.md.
+
+El software se ofrece «tal cual», sin garantías. En la medida en que lo permita
+la ley, el titular no responde de reclamaciones ni daños derivados del software
+o de su uso.

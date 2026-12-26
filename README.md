@@ -7,7 +7,7 @@
 **Find the on-duty pharmacy near you in the eight Canary Islands, and how to get there.**
 
 [![Update and deploy](https://github.com/zclut/farmaguardia-canarias/actions/workflows/deploy.yml/badge.svg)](https://github.com/zclut/farmaguardia-canarias/actions/workflows/deploy.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-075fa6)](LICENSE)
+[![Licence: authorisation required](https://img.shields.io/badge/licence-authorisation%20required-075fa6)](LICENSE)
 [![Astro 7](https://img.shields.io/badge/Astro-7-ffcc00)](https://astro.build/)
 
 [**Open the site**](https://zclut.github.io/farmaguardia-canarias/) · [Data sources](docs/sources.md) · [Report an error](https://github.com/zclut/farmaguardia-canarias/issues)
@@ -86,4 +86,4 @@ The `Update and deploy` workflow publishes to GitHub Pages. In **Settings > Page
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The data is not: see [NOTICE.md](NOTICE.md).
+You can read the code, but you need written authorisation to copy or reuse it: see the [licence](LICENSE). To request it, [open an issue](https://github.com/zclut/farmaguardia-canarias/issues). The data has its own terms: see [NOTICE.md](NOTICE.md).

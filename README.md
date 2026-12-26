@@ -21,9 +21,9 @@
 
 ## On your phone
 
-| Choose your island | Use your location | Dark mode |
-|:---:|:---:|:---:|
-| <img src="docs/images/mobile-home.png" width="250" alt="Home page with the island and zone selectors"> | <img src="docs/images/mobile-near.png" width="250" alt="Pharmacies in Gran Canaria sorted by distance"> | <img src="docs/images/mobile-dark.png" width="250" alt="Zone page in dark mode"> |
+| Choose your island | Use your location | See the map | Dark mode |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/mobile-home.png" width="200" alt="Home page with the island and zone selectors"> | <img src="docs/images/mobile-near.png" width="200" alt="Pharmacies in Gran Canaria sorted by distance"> | <img src="docs/images/mobile-map.png" width="200" alt="Map view with a selected pharmacy"> | <img src="docs/images/mobile-dark.png" width="200" alt="Zone page in dark mode"> |
 
 ## Features
 
@@ -43,7 +43,7 @@
 | 25th to 31st, also 17:23 | Second check, to pick up next month's shifts |
 | Mondays, 05:23 | Downloads every Tenerife PDF again, to catch corrections |
 
-GitHub may start these runs late. The footer of the site shows when the shifts were last checked. The change of shift itself does not depend on these runs: your browser works it out from the current time.
+GitHub may start these runs late. Each page shows, under its title, when its source was last downloaded. The change of shift itself does not depend on these runs: your browser works it out from the current time.
 
 Built with Astro, TypeScript, Tailwind CSS and Leaflet.
 

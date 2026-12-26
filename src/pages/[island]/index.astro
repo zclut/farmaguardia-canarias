@@ -10,7 +10,7 @@ const { i } = Astro.props;
 const util = i.zonas.some(conDatos), hoy = diaGuardia(COMPILADO - 3 * 36e5);
 const turnos = i.zonas.flatMap((z) => deZona(z)).filter((t) => diaGuardia(t.i) === hoy);
 ---
-<Base titulo={`Farmacias de guardia en ${i.nombre} hoy | Canarias`} descripcion={util ? `Farmacias de guardia en ${i.nombre}, por zonas: horario, teléfono, dirección, mapa y cómo llegar.` : `Dónde consultar las farmacias de guardia en ${i.nombre}.`} h1={`Farmacias de guardia en ${i.nombre}`} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }]} noindex={!util}>
+<Base titulo={`Farmacias de guardia en ${i.nombre} hoy | Canarias`} descripcion={util ? `Farmacias de guardia en ${i.nombre}, por zonas: horario, teléfono, dirección, mapa y cómo llegar.` : `Dónde consultar las farmacias de guardia en ${i.nombre}.`} h1={`Farmacias de guardia en ${i.nombre}`} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }]} noindex={!util} isla={util ? i.nombre : undefined}>
   {util ? <Buscador isla={i.nombre}><Fragment slot="titulo">Guardias del {largo(hoy)}</Fragment><Dia turnos={turnos} /></Buscador> : <SinDatos lugar={i.nombre} fuente={i.fuente} />}
   <section class="mt-12"><h2>Zonas de {i.nombre}</h2><ul class="mt-3 grid gap-x-6 sm:grid-cols-2">{i.zonas.map((z) => <li><a class="inline-block py-1.5" href={ruta(`/${i.slug}/${z.slug}/`)}>Farmacia de guardia en {z.nombre}</a></li>)}</ul></section>
 </Base>

@@ -10,7 +10,7 @@ export function crear(el: HTMLElement, cb: (id: string) => void) {
   capa = L.layerGroup().addTo(m);
 }
 export function pintar(l: { f: Farmacia; loc: boolean }[], yo: [number, number] | null, elegida: string, k: string, todas: Farmacia[]) {
-  capa.clearLayers(); const p: [number, number][] = [];
+  m.invalidateSize({ animate: false }); capa.clearLayers(); const p: [number, number][] = [];
   for (const { f, loc } of l) { if (!f.lat) continue; const c: [number, number] = [f.lat, f.lon!]; p.push(c);
     L.marker(c, { title: f.n, alt: `${f.n}, ${f.zona}`, zIndexOffset: f.id === elegida ? 999 : 0, icon: L.divIcon({ className: `pin${loc ? ' loc' : ''}${f.id === elegida ? ' sel' : ''}`, html: loc ? TEL : CRUZ, iconSize: [36, 36] }) }).on('click', () => alPulsar(f.id)).addTo(capa); }
   if (yo) L.marker(yo, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'yo', iconSize: [22, 22] }) }).addTo(capa);

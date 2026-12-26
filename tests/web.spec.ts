@@ -40,7 +40,7 @@ test('Cómo llegar: enlaces y última elección', async ({ page, context }) => {
   await page.click('[data-n="Waze"]'); await page.locator('[data-ir]').first().click(); await expect(page.locator('#ir-opciones a').first()).toContainText('Waze (última usada)');
 });
 test('el mapa amplía y se mueve', async ({ page }) => {
-  await page.clock.install({ time: T('2026-12-28T12:00:00Z') }); await page.goto('/tenerife/'); await page.locator('#caja-mapa').scrollIntoViewIfNeeded();
+  await page.clock.install({ time: T('2026-12-28T12:00:00Z') }); await page.goto('/tenerife/'); await page.click('#vista');
   const pin = page.locator('.pin').first(); await pin.waitFor(); const a = await pin.getAttribute('style');
   const z = (await page.locator('.leaflet-control-zoom-in').boundingBox())!; expect(Math.min(z.width, z.height)).toBeGreaterThanOrEqual(44);
   await page.click('.leaflet-control-zoom-in'); await expect.poll(() => pin.getAttribute('style')).not.toBe(a);
@@ -55,4 +55,13 @@ test('sin JavaScript hay turnos con fecha', async ({ browser, baseURL }) => {
 test('ninguna página se desborda a 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   for (const u of ['/', '/tenerife/', '/tenerife/la-matanza-la-victoria-santa-ursula-tacoronte-y-el-sauzal/', '/fuentes/', '/privacidad/']) { await page.goto(u); expect(await page.evaluate(() => document.documentElement.scrollWidth), u).toBeLessThanOrEqual(360); }
+});
+
+test('solo se pueden elegir días con turnos', async ({ page }) => {
+  await page.clock.setFixedTime(T('2026-12-28T12:00:00Z')); await page.goto('/gran-canaria/'); await page.locator('#dias').waitFor();
+  const f = page.locator('#fecha'), max = (await f.getAttribute('max'))!; expect(max).toMatch(/^202\d-\d\d-\d\d$/);
+  await f.fill(max); await expect(page.locator('#titulo-lista')).toContainText('Guardias del'); await expect(page.locator('#lista .tarjeta').first()).toBeVisible();
+  const fuera = new Date(Date.parse(max + 'T12:00Z') + 864e5).toISOString().slice(0, 10); await f.fill(fuera);
+  await expect(page.locator('#aviso')).toContainText('Aún no hay turnos publicados'); await expect(f).toHaveValue(max);
+  await page.clock.setFixedTime(T(`${max}T12:00:00Z`)); await page.reload(); await expect(page.locator('[data-dia="1"]')).toBeDisabled(); await expect(page.locator('[data-dia="0"]')).toBeEnabled();
 });

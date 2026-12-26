@@ -1,4 +1,4 @@
-{"obtenidoEn":"2026-12-25T22:42:11.000Z",
+{"obtenidoEn":{"coflp":"2026-12-26T00:12:14.881Z","coftf":"2026-12-25T22:42:11.000Z"},
 "farmacias":[
 {"clave":"lp|005a4b5a-b8b5-4a19-b454-2cd2703cde95","fuente":"coflp","n":"Farmacia de Antonio Juan / Maciá Hernández Maciá Rodríguez","dir":"Calle Pérez Muñoz, 56","zona":"Las Palmas de Gran Canaria","isla":"Gran Canaria","tel":"928461202","lat":28.151102,"lon":-15.427252},
 {"clave":"lp|00eaa65f-0838-4fcc-a793-09aaf63f7539","fuente":"coflp","n":"Farmacia de Luna y Melián Perdomo Bolaños Soto","dir":"Pasaje Las Margaritas, 2 -Cambalud-","zona":"Firgas","isla":"Gran Canaria","tel":"928623104","lat":28.1290677,"lon":-15.5448289},

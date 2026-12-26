@@ -1,5 +1,5 @@
 import type { DatosIsla, Farmacia, Turno } from '../lib/types';
-import { dia, diaGuardia, largo, sello, sumar } from '../lib/time';
+import { dia, diaGuardia, largo, sello, selloBreve, sumar } from '../lib/time';
 import { destino, esc, porFarmacia, tarjeta } from '../lib/card';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -24,16 +24,21 @@ function distancia(f: Farmacia): { d: number; aprox: boolean } {
 const avisar = (t: string) => { $('aviso').textContent = t; setTimeout(() => ($('aviso').textContent = ''), 4500); };
 const buscar = (id: string) => datos!.farmacias.find((f) => f.id === id)!;
 
-let firma = '';
+let firma = '', dias = new Set<string>();
 function pintar() {
   if (!datos) return;
   const t = Date.now(), hoy = dia(t), zona = zonaFija ?? selZona?.value ?? '';
   const F = new Map(datos.farmacias.map((f) => [f.id, f]));
-  const L = datos.turnos.filter((x) => (!zona || F.get(x.f)!.zona === zona) && (cuando === 'ahora' ? x.i <= t && t < x.e : diaGuardia(x.i) === cuando));
+  const deZona = datos.turnos.filter((x) => !zona || F.get(x.f)!.zona === zona);
+  dias = new Set(deZona.map((x) => diaGuardia(x.i))); // solo se pueden elegir días con turnos
+  if (cuando !== 'ahora' && !dias.has(cuando)) cuando = 'ahora';
+  const L = deZona.filter((x) => (cuando === 'ahora' ? x.i <= t && t < x.e : diaGuardia(x.i) === cuando));
   const grupos: Turno[][] = cuando === 'ahora' ? L.map((x) => [x]) : porFarmacia(L);
   const orden = (g: Turno[]) => distancia(F.get(g[0]!.f)!).d;
   grupos.sort((a, b) => (yo ? orden(a) - orden(b) || 0 : 0) || F.get(a[0]!.f)!.zona.localeCompare(F.get(b[0]!.f)!.zona, 'es'));
   document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dia === 'ahora' ? cuando === 'ahora' : cuando === sumar(hoy, +b.dataset.dia!))));
+  document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) => (b.disabled = b.dataset.dia !== 'ahora' && !dias.has(sumar(hoy, +b.dataset.dia!))));
+  const D = [...dias].sort(), campo = $<HTMLInputElement>('fecha'); campo.min = D[0] ?? hoy; campo.max = D.at(-1) ?? hoy; campo.disabled = !D.length;
   $<HTMLInputElement>('fecha').value = cuando === 'ahora' ? hoy : cuando;
   $('titulo-lista').textContent = cuando === 'ahora' ? 'De guardia ahora' : `Guardias del ${largo(cuando)}`;
   if (!grupos.length) {
@@ -48,6 +53,10 @@ function pintar() {
   }
   firma = L.map((x) => x.f + x.m).join();
   $('caja-mapa').hidden = !datos.farmacias.some((f) => f.lat);
+  const sinPunto = grupos.filter((g) => !F.get(g[0]!.f)!.lat).length;
+  $('sin-punto').textContent = sinPunto ? `${sinPunto} de ${grupos.length} no ${sinPunto > 1 ? 'tienen' : 'tiene'} posición: solo en la lista.` : '';
+  $('vista').hidden = $('caja-mapa').hidden;
+  if (!$('caja-mapa').offsetParent) return; // en el móvil, el mapa solo se pinta cuando se ve
   mapa?.pintar(grupos.map((g) => ({ f: F.get(g[0]!.f)!, loc: g.every((x) => x.m === 'localizada') })), yo, elegida, [datos.isla, zona, yo, cuando].join(), datos.farmacias.filter((f) => !zona || f.zona === zona));
 }
 let leido = 0;
@@ -57,6 +66,8 @@ async function cargarIsla(isla: string) {
   centros = new Map(); $('dias').hidden = !datos!.turnos.length;
   if (selIsla) selIsla.value = isla;
   if (selZona) selZona.innerHTML = '<option value="">Todas</option>' + [...new Set(datos!.farmacias.map((f) => f.zona))].sort((a, b) => a.localeCompare(b, 'es')).map((z) => `<option>${esc(z)}</option>`).join('');
+  const a = document.getElementById('actualizado');
+  if (a && datos!.obtenidoEn) a.textContent = selloBreve(datos!.obtenidoEn);
   pintar(); prepararMapa();
 }
 function redCaida(si: boolean) {
@@ -68,6 +79,12 @@ const refrescar = () => { if (datos) void cargarIsla(datos.isla).then(() => { if
 let zonaAntes = '';
 addEventListener('online', () => { zonaAntes = selZona?.value ?? ''; refrescar(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && datos && Date.now() - leido > 36e5) { zonaAntes = selZona?.value ?? ''; refrescar(); } });
+$('vista').onclick = () => {
+  const ver = raiz.dataset.vista === 'lista'; raiz.dataset.vista = ver ? 'mapa' : 'lista'; $('vista').textContent = ver ? 'Ver lista' : 'Ver mapa';
+  pintar(); raiz.scrollIntoView();
+  const f = elegida ? buscar(elegida) : null; if (ver && f?.lat) mapa?.centrar([f.lat, f.lon!]);
+};
+matchMedia('(min-width: 768px)').addEventListener('change', pintar);
 let vigilado = false;
 function prepararMapa() { // el mapa solo se descarga cuando va a verse
   if (vigilado || $('caja-mapa').hidden) return; vigilado = true;
@@ -79,7 +96,7 @@ function prepararMapa() { // el mapa solo se descarga cuando va a verse
   }, { rootMargin: '200px' }).observe($('caja-mapa'));
 }
 document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) => (b.onclick = () => { cuando = b.dataset.dia === 'ahora' ? 'ahora' : sumar(dia(Date.now()), +b.dataset.dia!); pintar(); }));
-$<HTMLInputElement>('fecha').onchange = (e) => { const v = (e.target as HTMLInputElement).value; if (v) { cuando = v; pintar(); } };
+$<HTMLInputElement>('fecha').onchange = (e) => { const v = (e.target as HTMLInputElement).value; if (!v) return; if (dias.has(v)) cuando = v; else avisar(`Aún no hay turnos publicados para el ${largo(v)}.`); pintar(); };
 if (selIsla) selIsla.onchange = () => { yo = null; elegida = ''; if (msg) msg.textContent = ''; void cargarIsla(selIsla.value); };
 if (selZona) selZona.onchange = () => { elegida = ''; pintar(); };
 const boton = document.getElementById('ubicar');
@@ -102,7 +119,7 @@ $('lista').onclick = (e) => {
     if (navigator.share) navigator.share({ text, url: `${location.origin}${base}/farmacia/${f.id}/` }).catch(() => {});
     else navigator.clipboard.writeText(text).then(() => avisar('Datos copiados.'), () => avisar(text));
   } else if (el.closest('[data-ir]')) { e.preventDefault(); menu(f); }
-  else if (!el.closest('a') && f.lat) { elegida = f.id; pintar(); mapa?.centrar([f.lat, f.lon!]); }
+  else if (!el.closest('a') && f.lat) { elegida = f.id; pintar(); if ($('caja-mapa').offsetParent) mapa?.centrar([f.lat, f.lon!]); }
 };
 function menu(f: Farmacia) {
   let ultima: string | null = null; try { ultima = localStorage.getItem('navegador'); } catch {}

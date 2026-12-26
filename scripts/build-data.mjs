@@ -14,7 +14,8 @@ export function instante(fecha, horas) {
 }
 const nombre = (s) => 'Farmacia de ' + s.replace(/\bLcd[oa]s?\b\.?:?/g, '').replace(/(^|[\s-])(D[ªº]\.?|Dña\.?|D\.)(?=\s|$)/g, '$1').replace(/\s*\([^)]*\)/g, '').replace(/\s+-\s*/g, ' y ').replace(/\s+/g, ' ').replace(/[\s.]+$/, '').trim();
 const farmacias = new Map(), turnos = [], informe = [];
-let antiguo = Infinity;
+const consultado = {}; // por fuente, la descarga más antigua de las que se usan
+const anotar = (fuente, t) => { consultado[fuente] = Math.min(consultado[fuente] ?? Infinity, t); };
 const SALIDA = 'data/shifts.json', GEO = 'data/geo.json';
 const PERMISO = { coftf: process.env.PERMISO_COFTF === 'si', coflp: process.env.PERMISO_COFLP === 'si' };
 if (!PERMISO.coftf && !PERMISO.coflp) { console.error('Define PERMISO_COFTF=si o PERMISO_COFLP=si'); process.exit(1); }
@@ -30,7 +31,7 @@ for (const mes of usa('coftf') ? await readdir('downloads/pdf').catch(() => []) 
     if (!z) return informe.push(`${mes} ${zona}: zona desconocida, no se publica`);
     let r;
     try { r = await leerPdf(await readFile(`downloads/pdf/${mes}/${f}`), zona, a, m); } catch (e) { return informe.push(`${mes} ${zona}: ${e.message}`); }
-    antiguo = Math.min(antiguo, Date.parse(fechas[f]) || (await stat(`downloads/pdf/${mes}/${f}`)).mtimeMs);
+    anotar('coftf', Date.parse(fechas[f]) || (await stat(`downloads/pdf/${mes}/${f}`)).mtimeMs);
     r.avisos.forEach((x) => informe.push(`${mes} ${zona}: ${x}`));
     for (const g of r.guardias) {
       const clave = `tf|${zona}|${g.tel}|${g.direccion}`;
@@ -44,7 +45,7 @@ const vistos = new Set();
 for (const f of usa('coflp') ? await readdir('downloads/laspalmas').catch(() => []) : []) {
   if (f.slice(0, 10) < desdeDia) continue;
   const d = JSON.parse(await readFile(`downloads/laspalmas/${f}`, 'utf8'));
-  antiguo = Math.min(antiguo, Date.parse(d.obtenidoEn));
+  if (f.slice(0, 10) >= dia(AHORA - 9 * 36e5)) anotar('coflp', Date.parse(d.obtenidoEn)); // los días pasados ya no se vuelven a consultar
   for (const x of d.farmacias) {
     const clave = `lp|${x.uuid}`, [ap, no] = x.nombre.split(/,\s*/);
     const tel = x.telefono?.replace(/\D/g, '').slice(0, 9);
@@ -83,7 +84,7 @@ if (previo) {
     informe.push(`${z.replaceAll('|', ' / ')}: antes había turnos para ${dias.size} días y ahora solo para ${quedan}. Se conservan los anteriores`);
     for (let k = turnos.length; k--;) if (zn.get(turnos[k].clave) === z) turnos.splice(k, 1);
     for (const t of viejos) if (zv.get(t.clave) === z && t.e > AHORA) { turnos.push(t); if (!F.some((f) => f.clave === t.clave)) F.push(previo.farmacias.find((f) => f.clave === t.clave)); }
-    antiguo = Math.min(antiguo, Date.parse(previo.obtenidoEn));
+    { const f = z.split('|')[0]; anotar(f, Date.parse(previo.obtenidoEn[f])); }
   }
 }
 if (!turnos.length) { console.error('No hay datos. Ejecuta antes: pnpm download'); process.exit(1); }
@@ -94,7 +95,7 @@ const lineas = (l) => l.map((x) => JSON.stringify(x)).join(',\n');
 const cuerpo = `"farmacias":[\n${lineas(G)}\n],\n"turnos":[\n${lineas(turnos.map(({ clave, ...t }) => ({ f: idx.get(clave), ...t })))}\n]}\n`;
 const cambia = !(await readFile(SALIDA, 'utf8').catch(() => '')).endsWith(cuerpo);
 await mkdir('local', { recursive: true });
-await writeFile(SALIDA, `{"obtenidoEn":"${new Date(antiguo).toISOString()}",\n${cuerpo}`);
+await writeFile(SALIDA, `{"obtenidoEn":${JSON.stringify(Object.fromEntries(Object.entries(consultado).sort().map(([f, t]) => [f, new Date(t).toISOString()])))},\n${cuerpo}`);
 await writeFile('local/report.txt', informe.sort().map((x) => x + '\n').join(''));
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `cambia=${cambia}\n`);
 console.log(`${G.length} farmacias (${G.filter((f) => f.lat).length} con punto en el mapa), ${turnos.length} turnos, ${informe.length} avisos en local/report.txt${cambia ? '' : '. Sin cambios'}`);

@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
-import { DATOS, FUENTES, ruta } from '../lib/data';
-import { sello } from '../lib/time';
-interface Props { titulo: string; descripcion: string; h1: string; migas?: { nombre: string; ruta: string }[]; noindex?: boolean; ld?: object[] }
-const { titulo, descripcion, h1, migas = [], noindex = false, ld = [] } = Astro.props;
+import Instalar from '../components/Install.astro';
+import { FUENTES, consultado, ruta } from '../lib/data';
+import { selloBreve } from '../lib/time';
+interface Props { titulo: string; descripcion: string; h1: string; migas?: { nombre: string; ruta: string }[]; noindex?: boolean; isla?: string; ld?: object[] }
+const { titulo, descripcion, h1, migas = [], noindex = false, isla, ld = [] } = Astro.props;
+const actualizado = isla ? consultado(isla) : null;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const camino = [{ nombre: 'Inicio', ruta: '/' }, ...migas];
 const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: camino.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: abs(ruta(m.ruta)) })) }] : [])];
@@ -40,6 +42,7 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
       <div class="w py-6">
         {migas.length > 0 && <nav aria-label="Ruta" class="mb-3 text-[15px]"><ol class="flex flex-wrap gap-x-2">{camino.map((m, i) => <li>{i < camino.length - 1 ? <><a href={ruta(m.ruta)}>{m.nombre}</a> <span aria-hidden="true">›</span></> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol></nav>}
         <h1>{h1}</h1>
+        {actualizado && <p class="mt-2 text-[15px]">Última actualización: <time id="actualizado" datetime={new Date(actualizado).toISOString()}>{selloBreve(actualizado)}</time></p>}
         <slot name="cabecera" />
       </div>
     </header>
@@ -49,11 +52,11 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
       <div class="w grid gap-2.5">
         <p><b>Emergencias: llama al <a href="tel:112">112</a>.</b></p>
         <p>Llama siempre a la farmacia para confirmar antes de salir. Web independiente, sin relación con los colegios de farmacéuticos.</p>
-        {DATOS.obtenidoEn && <p>Turnos consultados el {sello(DATOS.obtenidoEn)} (hora canaria).</p>}
         <p>Fuentes oficiales: {Object.values(FUENTES).map((f, i) => <>{i > 0 && ' y '}<a href={f.url}>{f.nombre}</a></>)}.</p>
         <nav aria-label="Información" class="flex flex-wrap gap-x-5"><a class="py-2" href={ruta('/fuentes/')}>Fuentes</a><a class="py-2" href={ruta('/aviso-legal/')}>Aviso legal</a><a class="py-2" href={ruta('/privacidad/')}>Privacidad</a></nav>
       </div>
     </footer>
+    <Instalar />
     <script is:inline define:vars={{ sw: ruta('/sw.js'), alcance: ruta('/'), activo: import.meta.env.PROD }}>
       if (activo && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw, { scope: alcance }).catch(() => {}));
     </script>

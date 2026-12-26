@@ -9,7 +9,7 @@ const i = ISLAS.find((x) => x.nombre === f.isla)!, z = i.zonas.find((x) => x.nom
 const T = DATOS.turnos.filter((t) => t.f === f.id && t.e > COMPILADO);
 const ld = [{ '@context': 'https://schema.org', '@type': 'Pharmacy', name: f.n, url: new URL(Astro.url.pathname, Astro.site).href, address: { '@type': 'PostalAddress', streetAddress: f.dir, addressRegion: 'Canarias', addressCountry: 'ES', ...(z.municipios.length === 1 && { addressLocality: z.municipios[0] }) }, ...(f.tel && { telephone: `+34${f.tel}` }), ...(f.lat && f.conf !== 'media' && { geo: { '@type': 'GeoCoordinates', latitude: f.lat, longitude: f.lon } }) }];
 ---
-<Base titulo={`${f.n}, ${z.nombre.split(',')[0]} | Guardias`} descripcion={`${f.n}, ${f.dir} (${z.nombre}, ${i.nombre}). Teléfono, cómo llegar y próximas guardias.`} h1={f.n} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }, { nombre: f.n, ruta: `/farmacia/${f.id}/` }]} ld={ld} noindex={!T.length}>
+<Base titulo={`${f.n}, ${z.nombre.split(',')[0]} | Guardias`} descripcion={`${f.n}, ${f.dir} (${z.nombre}, ${i.nombre}). Teléfono, cómo llegar y próximas guardias.`} h1={f.n} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }, { nombre: f.n, ruta: `/farmacia/${f.id}/` }]} ld={ld} noindex={!T.length} isla={i.nombre}>
   <p>{f.dir}. {z.nombre}, {i.nombre}.</p>
   {f.tel && <p>Teléfono: <a href={`tel:+34${f.tel}`}>{telefono(f.tel)}</a></p>}
   <div class="acciones max-w-md">{f.tel && <a class="boton" href={`tel:+34${f.tel}`}>Llamar</a>}<a class="boton principal" href={`https://www.google.com/maps/dir/?api=1&destination=${destino(f)}`}>Cómo llegar</a></div>

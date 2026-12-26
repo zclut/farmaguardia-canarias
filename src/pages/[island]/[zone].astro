@@ -17,7 +17,7 @@ const c = centro(z), otras = i.zonas.filter((x) => x !== z);
 const cerca = c ? otras.map((x) => ({ x, p: centro(x) })).filter((o) => o.p).sort((a, b) => Math.hypot(a.p![0]! - c[0]!, a.p![1]! - c[1]!) - Math.hypot(b.p![0]! - c[0]!, b.p![1]! - c[1]!)).slice(0, 5).map((o) => o.x) : otras.slice(0, 8);
 const corta = z.nombre.length > 40 ? z.nombre.split(',').slice(0, 2).join(', ') + ' y alrededores' : z.nombre;
 ---
-<Base titulo={`Farmacia de guardia en ${corta} hoy${z.nombre === i.nombre ? '' : ` | ${i.nombre}`}`} descripcion={util ? `Farmacia de guardia en ${corta} (${i.nombre}): turnos de hoy, mañana y todo el mes, con horario, teléfono, dirección y cómo llegar.` : `Dónde consultar la farmacia de guardia en ${corta} (${i.nombre}).`} h1={`Farmacia de guardia en ${z.nombre}`} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }]} noindex={!util}>
+<Base titulo={`Farmacia de guardia en ${corta} hoy${z.nombre === i.nombre ? '' : ` | ${i.nombre}`}`} descripcion={util ? `Farmacia de guardia en ${corta} (${i.nombre}): turnos de hoy, mañana y todo el mes, con horario, teléfono, dirección y cómo llegar.` : `Dónde consultar la farmacia de guardia en ${corta} (${i.nombre}).`} h1={`Farmacia de guardia en ${z.nombre}`} migas={[{ nombre: i.nombre, ruta: `/${i.slug}/` }, { nombre: z.nombre, ruta: `/${i.slug}/${z.slug}/` }]} noindex={!util} isla={util ? i.nombre : undefined}>
   {util ? <>
     <Buscador isla={i.nombre} zona={z.nombre}><Fragment slot="titulo">Guardias del {largo(hoy)}</Fragment>
       {del(hoy).length ? <Dia turnos={del(hoy)} /> : <p>No constan turnos para este día. Consulta la <a href={i.fuente.url}>fuente oficial</a>.</p>}

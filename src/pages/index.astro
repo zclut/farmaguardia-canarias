@@ -4,7 +4,7 @@ import Buscador from '../components/Finder.astro';
 import { ISLAS, conDatos, ruta } from '../lib/data';
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Farmacias de guardia en Canarias', url: new URL(ruta('/'), Astro.site).href, inLanguage: 'es' }];
 ---
-<Base titulo="Farmacias de guardia en Canarias hoy | Las 8 islas" descripcion="Encuentra la farmacia de guardia más cercana en Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa, y cómo llegar." h1="¿Qué farmacia está de guardia ahora?" ld={ld}>
+<Base titulo="Farmacias de guardia en Canarias hoy | Las 8 islas" descripcion="Encuentra la farmacia de guardia más cercana en Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa, y cómo llegar." h1="¿Qué farmacia está de guardia ahora?" isla="Tenerife" ld={ld}>
   <div slot="cabecera" class="mt-4">
     <div class="grid grid-cols-2 items-end gap-3 md:grid-cols-[1.3fr_1fr_1fr]">
       <button type="button" id="ubicar" class="boton ubicar col-span-2 md:col-span-1">Usar mi ubicación</button>

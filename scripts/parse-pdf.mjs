@@ -27,8 +27,6 @@ async function paginas(datos) {
   return r;
 }
 
-export const textoPdf = async (datos) => JSON.stringify((await paginas(datos)).map((p) => p.map((i) => [Math.round(i.x), Math.round(i.y), i.s])));
-
 export async function leerPdf(datos, zona, anio, mes) {
   const P = await paginas(datos), guardias = [], avisos = [];
   const ultimo = new Date(Date.UTC(anio, mes, 0)).getUTCDate();

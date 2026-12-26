@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const VACIAS = new Set('calle avda avenida ctra carretera plaza paseo camino gral general del los las san santa edf edif edificio local nro num urb urbanizacion esq esquina junto frente'.split(' '));
 const tokens = (s) => llano(s).split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !VACIAS.has(t) && !/^\d/.test(t));
-export const metros = (a, b) => Math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 111000 * Math.cos(a[0] * Math.PI / 180));
+const metros = (a, b) => Math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 111000 * Math.cos(a[0] * Math.PI / 180));
 
 export async function ubicar(farmacias, CACHE) {
   const cache = JSON.parse(await readFile(CACHE, 'utf8').catch(() => '{}'));

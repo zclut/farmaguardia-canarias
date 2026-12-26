@@ -69,7 +69,6 @@ Requires [pnpm](https://pnpm.io/), which downloads the project's Node version by
 | `scripts/` | Download, parsing and validation |
 | `data/` | Latest validated shifts and map positions |
 | `docs/sources.md` | Data sources and their terms (in Spanish) |
-| `prototype/` | Early design, with fictional data |
 | `tests/` | Browser tests |
 
 ## Deployment

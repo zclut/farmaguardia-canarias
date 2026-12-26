@@ -19,7 +19,7 @@ const Esquema = z.object({
   }).refine((t) => t.e > t.i && t.e - t.i <= 25 * 36e5, 'duración imposible')),
 });
 
-export const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const FUENTES = {
   coftf: { nombre: 'Colegio de Farmacéuticos de Santa Cruz de Tenerife', url: 'https://www.coftenerife.es/' },
   coflp: { nombre: 'Colegio de Farmacéuticos de Las Palmas', url: 'https://www.coflaspalmas.es/es/buscador-de-farmacias/' },

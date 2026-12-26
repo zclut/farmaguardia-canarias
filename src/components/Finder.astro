@@ -5,21 +5,22 @@ interface Props { isla?: string; zona?: string }
 const { isla, zona } = Astro.props;
 ---
 <p id="sin-red" role="status" hidden class="llama mb-5"></p>
-<div id="buscador" data-vista="lista" data-base={ruta('')} data-isla={isla} data-zona={zona} data-islas={JSON.stringify(ISLAS.map((i) => [i.nombre, i.slug, i.fuente.nombre, i.fuente.url]))} class="grid grid-cols-1 gap-7 md:grid-cols-2">
+<div id="buscador" data-base={ruta('')} data-isla={isla} data-zona={zona} data-islas={JSON.stringify(ISLAS.map((i) => [i.nombre, i.slug, i.fuente.nombre, i.fuente.url]))} class="grid grid-cols-1 gap-3 md:gap-7 md:grid-cols-2">
   <section aria-labelledby="titulo-lista" class="min-w-0">
-    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 md:mb-3.5 md:gap-y-3">
       <h2 id="titulo-lista"><slot name="titulo" /></h2>
-      <div id="dias" hidden role="group" aria-label="Día" class="flex flex-wrap gap-1.5">
+      <div id="dias" hidden role="group" aria-label="Día" class="flex w-full flex-wrap gap-1.5 md:w-auto">
         <button type="button" class="boton" data-dia="ahora">Ahora</button><button type="button" class="boton" data-dia="0">Hoy</button><button type="button" class="boton" data-dia="1">Mañana</button>
-        <input type="date" id="fecha" class="campo !w-auto" aria-label="Otro día" />
-        <button type="button" id="vista" hidden class="boton md:!hidden">Ver mapa</button>
+        <input type="date" id="fecha" class="campo !w-auto min-w-0 max-md:flex-1" aria-label="Otro día" />
       </div>
+      <p id="resumen" hidden class="w-full"></p>
     </div>
     <div id="lista"><slot /></div>
   </section>
-  <section aria-label="Mapa" id="caja-mapa" hidden class="min-w-0 md:sticky md:top-4 md:self-start">
+  <section aria-label="Mapa" id="caja-mapa" class="min-w-0 md:sticky md:top-4 md:self-start">
+    <noscript><style is:inline>#caja-mapa { display: none }</style></noscript>
     <div id="mapa"></div>
-    <p class="mt-2 text-sm text-(--soft)">Toca una farmacia para ver sus datos. Posiciones aproximadas. <b id="sin-punto"></b></p>
+    <p class="mt-2 text-sm text-(--soft)">Toca un punto para ver la farmacia. Posición aproximada. <b id="sin-punto"></b></p>
   </section>
 </div>
 <dialog id="ir" aria-labelledby="ir-titulo"><h2 id="ir-titulo">Cómo llegar</h2><p id="ir-dir" class="mt-2"></p><div id="ir-opciones" class="mt-3.5 grid gap-2.5"></div></dialog>

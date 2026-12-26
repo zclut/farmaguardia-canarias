@@ -1,6 +1,6 @@
 import type { DatosIsla, Farmacia, Turno } from '../lib/types';
 import { dia, diaGuardia, largo, sello, selloBreve, sumar } from '../lib/time';
-import { destino, esc, porFarmacia, tarjeta } from '../lib/card';
+import { destino, esc, porFarmacia, quedan, tarjeta } from '../lib/card';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const raiz = $('buscador'), base = raiz.dataset.base!, zonaFija = raiz.dataset.zona;
@@ -24,6 +24,8 @@ function distancia(f: Farmacia): { d: number; aprox: boolean } {
 const avisar = (t: string) => { $('aviso').textContent = t; setTimeout(() => ($('aviso').textContent = ''), 4500); };
 const buscar = (id: string) => datos!.farmacias.find((f) => f.id === id)!;
 
+const movil = matchMedia('(max-width: 767.98px)');
+const enCurso = () => { const t = Date.now(), zona = zonaFija ?? selZona?.value ?? ''; return datos!.turnos.filter((x) => x.i <= t && t < x.e && (!zona || buscar(x.f).zona === zona)).map((x) => x.f + x.m).join(); };
 let firma = '', dias = new Set<string>();
 function pintar() {
   if (!datos) return;
@@ -35,29 +37,33 @@ function pintar() {
   const L = deZona.filter((x) => (cuando === 'ahora' ? x.i <= t && t < x.e : diaGuardia(x.i) === cuando));
   const grupos: Turno[][] = cuando === 'ahora' ? L.map((x) => [x]) : porFarmacia(L);
   const orden = (g: Turno[]) => distancia(F.get(g[0]!.f)!).d;
-  grupos.sort((a, b) => (yo ? orden(a) - orden(b) || 0 : 0) || F.get(a[0]!.f)!.zona.localeCompare(F.get(b[0]!.f)!.zona, 'es'));
+  const loc = (g: Turno[]) => +g.every((x) => x.m === 'localizada');
+  const arriba = (g: Turno[]) => +(movil.matches && g[0]!.f === elegida); // en el móvil, la elegida va justo debajo del mapa
+  grupos.sort((a, b) => arriba(b) - arriba(a) || (yo ? orden(a) - orden(b) || 0 : loc(a) - loc(b)) || F.get(a[0]!.f)!.zona.localeCompare(F.get(b[0]!.f)!.zona, 'es'));
   document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dia === 'ahora' ? cuando === 'ahora' : cuando === sumar(hoy, +b.dataset.dia!))));
   document.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((b) => (b.disabled = b.dataset.dia !== 'ahora' && !dias.has(sumar(hoy, +b.dataset.dia!))));
   const D = [...dias].sort(), campo = $<HTMLInputElement>('fecha'); campo.min = D[0] ?? hoy; campo.max = D.at(-1) ?? hoy; campo.disabled = !D.length;
   $<HTMLInputElement>('fecha').value = cuando === 'ahora' ? hoy : cuando;
   $('titulo-lista').textContent = cuando === 'ahora' ? 'De guardia ahora' : `Guardias del ${largo(cuando)}`;
+  const llamando = L.filter((x) => x.m === 'localizada').length, abiertas = L.length - llamando;
+  $('resumen').hidden = cuando !== 'ahora' || !L.length;
+  $('resumen').innerHTML = [abiertas && `<span class="punto"></span><b>${abiertas}</b> abierta${abiertas > 1 ? 's' : ''}`, llamando && `<span class="punto loc"></span><b>${llamando}</b> solo llamando`].filter(Boolean).map((x) => `<span>${x}</span>`).join('');
   if (!grupos.length) {
     const i = ISLAS.find((x) => x[0] === datos!.isla)!;
     $('lista').innerHTML = `<div class="vacio"><h3>No tenemos turnos confirmados de ${esc(zona || datos.isla)} ${cuando === 'ahora' ? 'a esta hora' : 'para ese día'}</h3><p class="my-2">${datos.turnos.length ? 'Puede haber alguna guardia que no conste aquí. ' : 'Preferimos no mostrar un dato que pueda ser erróneo. '}Consulta la fuente oficial:</p><p><a class="font-bold" href="${esc(i[3])}">${esc(i[2])}</a></p><p class="mt-2">Emergencias: <b>112</b></p></div>`;
   } else {
     const perdidas = yo ? grupos.filter((g) => orden(g) === Infinity).length : 0;
     $('lista').innerHTML = (perdidas ? `<p class="llama mb-3.5">${perdidas} sin posición conocida, al final de la lista. Alguna podría estar más cerca: mira su zona.</p>` : '')
-      + '<ul class="grid gap-3.5">' + grupos.map((g) => { const f = F.get(g[0]!.f)!, { d, aprox } = distancia(f); return tarjeta(f, g, { base, ahora: cuando === 'ahora' ? t : undefined, todos: datos!.turnos, elegida: elegida === f.id, km: d < Infinity ? (aprox ? `zona a unos ${Math.max(1, Math.round(d))} km` : `${d.toFixed(1).replace('.', ',')} km`) : undefined }); }).join('') + '</ul>'
+      + '<ul class="grid gap-3.5">' + grupos.map((g) => { const f = F.get(g[0]!.f)!, { d, aprox } = distancia(f); return tarjeta(f, g, { base, ahora: cuando === 'ahora' ? t : undefined, hoy: cuando === hoy ? t : undefined, todos: datos!.turnos, elegida: elegida === f.id, km: d < Infinity ? (aprox ? `zona a unos ${Math.max(1, Math.round(d))} km` : `${d.toFixed(1).replace('.', ',')} km`) : undefined }); }).join('') + '</ul>'
       + `<p class="mt-2 text-sm text-(--soft)">${yo ? 'Distancia en línea recta. ' : ''}Llama para confirmar.</p>`;
     document.querySelectorAll<HTMLElement>('[data-compartir]').forEach((b) => (b.hidden = false));
   }
-  firma = L.map((x) => x.f + x.m).join();
+  firma = enCurso();
   $('caja-mapa').hidden = !datos.farmacias.some((f) => f.lat);
   const sinPunto = grupos.filter((g) => !F.get(g[0]!.f)!.lat).length;
   $('sin-punto').textContent = sinPunto ? `${sinPunto} de ${grupos.length} no ${sinPunto > 1 ? 'tienen' : 'tiene'} posición: solo en la lista.` : '';
-  $('vista').hidden = $('caja-mapa').hidden;
-  if (!$('caja-mapa').offsetParent) return; // en el móvil, el mapa solo se pinta cuando se ve
-  mapa?.pintar(grupos.map((g) => ({ f: F.get(g[0]!.f)!, loc: g.every((x) => x.m === 'localizada') })), yo, elegida, [datos.isla, zona, yo, cuando].join(), datos.farmacias.filter((f) => !zona || f.zona === zona));
+  if ($('caja-mapa').hidden) return;
+  mapa?.pintar(grupos.map((g) => ({ f: F.get(g[0]!.f)!, loc: !!loc(g) })), yo, elegida, [datos.isla, zona, yo, cuando].join(), datos.farmacias.filter((f) => !zona || f.zona === zona));
 }
 let leido = 0;
 async function cargarIsla(isla: string) {
@@ -79,12 +85,7 @@ const refrescar = () => { if (datos) void cargarIsla(datos.isla).then(() => { if
 let zonaAntes = '';
 addEventListener('online', () => { zonaAntes = selZona?.value ?? ''; refrescar(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && datos && Date.now() - leido > 36e5) { zonaAntes = selZona?.value ?? ''; refrescar(); } });
-$('vista').onclick = () => {
-  const ver = raiz.dataset.vista === 'lista'; raiz.dataset.vista = ver ? 'mapa' : 'lista'; $('vista').textContent = ver ? 'Ver lista' : 'Ver mapa';
-  pintar(); raiz.scrollIntoView();
-  const f = elegida ? buscar(elegida) : null; if (ver && f?.lat) mapa?.centrar([f.lat, f.lon!]);
-};
-matchMedia('(min-width: 768px)').addEventListener('change', pintar);
+movil.addEventListener('change', pintar);
 let vigilado = false;
 function prepararMapa() { // el mapa solo se descarga cuando va a verse
   if (vigilado || $('caja-mapa').hidden) return; vigilado = true;
@@ -119,7 +120,7 @@ $('lista').onclick = (e) => {
     if (navigator.share) navigator.share({ text, url: `${location.origin}${base}/farmacia/${f.id}/` }).catch(() => {});
     else navigator.clipboard.writeText(text).then(() => avisar('Datos copiados.'), () => avisar(text));
   } else if (el.closest('[data-ir]')) { e.preventDefault(); menu(f); }
-  else if (!el.closest('a') && f.lat) { elegida = f.id; pintar(); if ($('caja-mapa').offsetParent) mapa?.centrar([f.lat, f.lon!]); }
+  else if (!el.closest('a') && f.lat) { elegida = f.id; pintar(); mapa?.centrar([f.lat, f.lon!]); if (movil.matches) $('caja-mapa').scrollIntoView(); }
 };
 function menu(f: Farmacia) {
   let ultima: string | null = null; try { ultima = localStorage.getItem('navegador'); } catch {}
@@ -136,9 +137,9 @@ function menu(f: Farmacia) {
   };
 }
 setInterval(() => { // cambia el turno solo, sin recargar
-  if (!datos || cuando !== 'ahora' || document.querySelector('dialog[open]')) return;
-  const t = Date.now(), zona = zonaFija ?? selZona?.value ?? '';
-  if (datos.turnos.filter((x) => x.i <= t && t < x.e && (!zona || buscar(x.f).zona === zona)).map((x) => x.f + x.m).join() !== firma) pintar();
+  if (!datos || document.querySelector('dialog[open]')) return;
+  if (enCurso() !== firma) return pintar();
+  document.querySelectorAll<HTMLElement>('[data-fin]').forEach((x) => (x.textContent = quedan(+x.dataset.fin!, Date.now())));
 }, 30000);
 const hoyGuardia = diaGuardia(Date.now() - 3 * 36e5); // el turno cambia a las 9:00
 document.querySelectorAll<HTMLElement>('tr[data-fecha]').forEach((r) => r.classList.toggle('hoy', r.dataset.fecha === hoyGuardia));

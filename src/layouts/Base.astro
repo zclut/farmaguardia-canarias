@@ -37,17 +37,17 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only">Saltar al contenido</a>
-    <div class="w flex items-center gap-3 py-3.5 font-bold"><span class="bandera" aria-hidden="true"></span><a href={ruta('/')}>Farmacias de guardia · Canarias</a></div>
+    <div class="w flex items-center gap-3 py-2.5 font-bold md:py-3.5"><span class="bandera" aria-hidden="true"></span><a href={ruta('/')}>Farmacias de guardia · Canarias</a></div>
     <header class="cabecera">
-      <div class="w py-6">
-        {migas.length > 0 && <nav aria-label="Ruta" class="mb-3 text-[15px]"><ol class="flex flex-wrap gap-x-2">{camino.map((m, i) => <li>{i < camino.length - 1 ? <><a href={ruta(m.ruta)}>{m.nombre}</a> <span aria-hidden="true">›</span></> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol></nav>}
+      <div class="w py-4 md:py-6">
+        {migas.length > 0 && <nav aria-label="Ruta" class="mb-2 text-[15px] md:mb-3"><ol class="flex flex-wrap gap-x-2">{camino.map((m, i) => <li>{i < camino.length - 1 ? <><a href={ruta(m.ruta)}>{m.nombre}</a> <span aria-hidden="true">›</span></> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol></nav>}
         <h1>{h1}</h1>
-        {actualizado && <p class="mt-2 text-[15px]">Última actualización: <time id="actualizado" datetime={new Date(actualizado).toISOString()}>{selloBreve(actualizado)}</time></p>}
+        {actualizado && <p class="mt-1 text-[15px] md:mt-2">Última actualización: <time id="actualizado" datetime={new Date(actualizado).toISOString()}>{selloBreve(actualizado)}</time></p>}
         <slot name="cabecera" />
       </div>
     </header>
     <div class="franja"></div>
-    <main id="contenido" class="w py-7"><slot /></main>
+    <main id="contenido" class="w py-4 md:py-7"><slot /></main>
     <footer class="bg-[#063f70] text-white py-7 [&_a]:underline">
       <div class="w grid gap-2.5">
         <p><b>Emergencias: llama al <a href="tel:112">112</a>.</b></p>

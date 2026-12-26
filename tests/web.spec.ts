@@ -5,15 +5,15 @@ test.beforeEach(async ({ page }) => { await page.route('**/www.ign.es/**', (r) =
 test('el turno cambia a las 9:00 canarias aunque el móvil esté en hora peninsular', async ({ page }) => {
   const primera = () => page.locator('#lista .tarjeta h3').first().textContent();
   await page.clock.setFixedTime(T('2026-12-28T08:59:00Z')); await page.goto('/tenerife/adeje-y-arona/');
-  await expect(page.locator('#titulo-lista')).toHaveText('De guardia ahora'); await expect(page.locator('#lista .estado')).toHaveText('De guardia hasta las 9:00'); const antes = await primera();
+  await expect(page.locator('#titulo-lista')).toHaveText('De guardia ahora'); await expect(page.locator('#lista .estado')).toHaveText('Abierta ahora'); await expect(page.locator('#lista .hasta').first()).toHaveText('Hasta las 9:00 · queda 1 min'); const antes = await primera();
   await page.clock.setFixedTime(T('2026-12-28T09:00:00Z')); await page.reload();
-  await expect(page.locator('#lista .estado')).toHaveText('De guardia hasta mañana a las 9:00'); expect(await primera()).not.toBe(antes);
+  await expect(page.locator('#lista .hasta').first()).toHaveText('Hasta mañana a las 9:00 · quedan 24 h'); expect(await primera()).not.toBe(antes);
 });
 test('localizada tras la medianoche: avisa de llamar', async ({ page }) => {
   await page.clock.setFixedTime(T('2026-12-28T23:59:00Z')); await page.goto('/tenerife/buenavista-los-silos/');
-  await expect(page.locator('#lista .estado')).toHaveText('De guardia hasta las 0:00');
+  await expect(page.locator('#lista .estado')).toHaveText('Abierta ahora'); await expect(page.locator('#lista .hasta').first()).toContainText('Hasta medianoche'); await expect(page.locator('#lista .hasta').nth(1)).toContainText('Después, solo llamando');
   await page.clock.setFixedTime(T('2026-12-29T00:00:00Z')); await page.reload();
-  await expect(page.locator('#lista .estado')).toContainText('Guardia localizada'); await expect(page.locator('#lista .llama')).toHaveText('Llama antes de ir');
+  await expect(page.locator('#lista .estado')).toHaveText('Solo llamando'); await expect(page.locator('#lista .llama')).toContainText('llama antes de ir');
 });
 test('datos caducados: no enseña turnos falsos', async ({ page }) => {
   await page.clock.setFixedTime(T('2027-02-10T12:00:00Z')); await page.goto('/tenerife/adeje-y-arona/');
@@ -40,7 +40,7 @@ test('Cómo llegar: enlaces y última elección', async ({ page, context }) => {
   await page.click('[data-n="Waze"]'); await page.locator('[data-ir]').first().click(); await expect(page.locator('#ir-opciones a').first()).toContainText('Waze (última usada)');
 });
 test('el mapa amplía y se mueve', async ({ page }) => {
-  await page.clock.install({ time: T('2026-12-28T12:00:00Z') }); await page.goto('/tenerife/'); await page.click('#vista');
+  await page.clock.install({ time: T('2026-12-28T12:00:00Z') }); await page.goto('/tenerife/');
   const pin = page.locator('.pin').first(); await pin.waitFor(); const a = await pin.getAttribute('style');
   const z = (await page.locator('.leaflet-control-zoom-in').boundingBox())!; expect(Math.min(z.width, z.height)).toBeGreaterThanOrEqual(44);
   await page.click('.leaflet-control-zoom-in'); await expect.poll(() => pin.getAttribute('style')).not.toBe(a);
@@ -51,6 +51,7 @@ test('el mapa amplía y se mueve', async ({ page }) => {
 test('sin JavaScript hay turnos con fecha', async ({ browser, baseURL }) => {
   const p = await (await browser.newContext({ javaScriptEnabled: false, baseURL })).newPage(); await p.goto('/tenerife/adeje-y-arona/');
   await expect(p.locator('#titulo-lista')).toContainText('Guardias del'); expect(await p.locator('.tarjeta').count()).toBeGreaterThan(0); expect(await p.locator('tr[data-fecha]').count()).toBe(31);
+  await p.goto('/lanzarote/arrecife/'); await expect(p.locator('main')).toContainText('Hay guardia también por la noche'); // turno de 9:00 a 9:00
 });
 test('ninguna página se desborda a 360 px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });

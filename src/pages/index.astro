@@ -5,13 +5,13 @@ import { ISLAS, conDatos, ruta } from '../lib/data';
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Farmacias de guardia en Canarias', url: new URL(ruta('/'), Astro.site).href, inLanguage: 'es' }];
 ---
 <Base titulo="Farmacias de guardia en Canarias hoy | Las 8 islas" descripcion="Encuentra la farmacia de guardia más cercana en Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa, y cómo llegar." h1="¿Qué farmacia está de guardia ahora?" isla="Tenerife" ld={ld}>
-  <div slot="cabecera" class="mt-4">
+  <div slot="cabecera" class="mt-3 md:mt-4">
     <div class="grid grid-cols-2 items-end gap-3 md:grid-cols-[1.3fr_1fr_1fr]">
       <button type="button" id="ubicar" class="boton ubicar col-span-2 md:col-span-1">Usar mi ubicación</button>
       <div class="min-w-0"><label for="isla" class="mb-1 block text-[15px]">Isla</label><select id="isla" class="campo" autocomplete="off">{ISLAS.map((i) => <option>{i.nombre}</option>)}</select></div>
       <div class="min-w-0"><label for="zona" class="mb-1 block text-[15px]">Zona o municipio</label><select id="zona" class="campo" autocomplete="off"><option value="">Todas</option></select></div>
     </div>
-    <p id="mensaje" role="status" class="mt-3 min-h-6">Tu ubicación no sale de tu dispositivo.</p>
+    <p id="mensaje" role="status" class="mt-2 min-h-6 text-[15px] md:mt-3 md:text-base">Tu ubicación no sale de tu dispositivo.</p>
     <noscript><p>Sin JavaScript, elige tu isla y tu zona en la lista de abajo.</p></noscript>
   </div>
   <Buscador><Fragment slot="titulo">Elige tu isla</Fragment><p class="min-h-96">Los turnos de cada zona están en su página.</p></Buscador>

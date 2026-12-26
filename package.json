@@ -5,6 +5,7 @@
   "scripts": {
     "update-shifts": "pnpm download; pnpm data",
     "download": "PERMISO_COFTF=si node scripts/download-tenerife.mjs; PERMISO_COFLP=si node scripts/download-las-palmas.mjs",
+    "update-osm": "node scripts/update-osm.mjs",
     "data": "PERMISO_COFTF=si PERMISO_COFLP=si node scripts/build-data.mjs",
     "dev": "PERMISO_COFTF=si PERMISO_COFLP=si astro dev --port 4321",
     "start": "PERMISO_COFTF=si PERMISO_COFLP=si astro build && astro preview --port 4321",

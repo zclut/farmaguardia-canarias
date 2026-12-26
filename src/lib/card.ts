@@ -48,6 +48,7 @@ export function tarjeta(f: Farmacia, turnos: Turno[], o: Opciones) {
     + `<div class="fila"><h${h}><a href="${o.base}/farmacia/${esc(f.id)}/">${esc(f.n)}</a></h${h}>${o.km ? `<span class="km">${esc(o.km)}</span>` : ''}</div>` + reloj
     + (luego ? `<p class="hasta">Después, ${luego.m === 'localizada' ? 'solo llamando' : 'abierta'} ${esc(hasta(luego.e, o.ahora!))}</p>` : '')
     + `<p>${esc(f.dir)}</p><p>${esc(f.zona)}${tel ? ` · ${telefono(tel).replace(/ /g, '&nbsp;')}` : ''}</p>`
+    + (f.lat ? '' : '<p class="sin-pos">No sale en el mapa: no tenemos su posición exacta</p>')
     + (nota ? `<p>${esc(nota)}</p>` : '') + (lo ? '<p class="llama">Puede estar cerrada: llama antes de ir y te atenderán</p>' : '')
     + `<div class="acciones">${tel ? `<a class="boton${lo ? ' principal' : ''}" href="tel:+34${tel}">Llamar</a>` : ''}`
     + `<a class="boton${lo ? '' : ' principal'}" data-ir href="https://www.google.com/maps/dir/?api=1&amp;destination=${destino(f)}">Cómo llegar</a>`

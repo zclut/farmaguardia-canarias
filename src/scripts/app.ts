@@ -69,6 +69,8 @@ function pintar() {
   $('caja-mapa').hidden = !datos.farmacias.some((f) => f.lat);
   const sinPunto = total.filter((g) => !F.get(g[0]!.f)!.lat).length;
   $('sin-punto').textContent = sinPunto ? `${sinPunto} de ${total.length} no ${sinPunto > 1 ? 'tienen' : 'tiene'} posición: solo en la lista.` : '';
+  $('mapa-vacio').hidden = !total.length || sinPunto < total.length;
+  $('mapa-vacio').textContent = total.length === 1 ? 'Esta farmacia no sale en el mapa: no tenemos su posición exacta. Mira su dirección en la lista.' : 'Estas farmacias no salen en el mapa: no tenemos su posición exacta. Mira sus direcciones en la lista.';
   if ($('caja-mapa').hidden) return;
   mapa?.pintar(total.map((g) => ({ f: F.get(g[0]!.f)!, loc: !!loc(g) })), yo, elegida, clave, datos.farmacias.filter((f) => !zona || f.zona === zona));
 }

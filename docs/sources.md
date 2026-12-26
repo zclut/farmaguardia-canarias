@@ -103,7 +103,7 @@ El enlace antiguo `farmaciasguardia.farmaceuticos.com/...?id=35` sigue acabando 
 
 ## D. Coordenadas
 
-- **OpenStreetMap:** comprobado. Overpass devuelve 598 farmacias en Canarias. De ellas, 359 tienen nombre, 100 tienen calle y 57 tienen teléfono. Hay ubicaciones, pero con tan pocos datos el cruce automático con el listado oficial será parcial. Licencia ODbL, con atribución.
+- **OpenStreetMap:** comprobado. Overpass devuelve 598 farmacias en Canarias. De ellas, 359 tienen nombre, 100 tienen calle y 57 tienen teléfono. Hay ubicaciones, pero con tan pocos datos el cruce automático con el listado oficial será parcial. Licencia ODbL, con atribución. El 26/12/2026 se añadió el cruce por nombre del titular (`scripts/geo.mjs`): coincide con las 21 posiciones ya conocidas que se podían comparar (20 a menos de 100 m y una a 150 m) y añadió 15. `data/osm.json` se actualiza con `pnpm update-osm`.
 - **CartoCiudad:** el buscador de candidatos responde, pero en la prueba de una calle sin número devolvió `lat` y `lng` a 0. Hay que tratar 0,0 como «sin coordenada» y pedir el detalle del candidato.
 
 ## Pendiente

@@ -35,3 +35,15 @@ test.describe('iPhone', () => {
     await page.tap('#instalar-no'); await expect(page.locator('#instalar')).toBeHidden();
   });
 });
+for (const instalada of [true, false]) test(`pellizcar la página ${instalada ? 'no la amplía en la app instalada, el mapa sí' : 'la amplía en el navegador'}`, async ({ page }) => {
+  if (instalada) await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  await page.goto('/gran-canaria/'); const pin = page.locator('.pin').first(); await pin.waitFor();
+  const cdp = await page.context().newCDPSession(page), escala = () => page.evaluate(() => visualViewport!.scale);
+  const pellizcar = (x: number, y: number) => cdp.send('Input.synthesizePinchGesture', { x, y, scaleFactor: 2, gestureSourceType: 'touch' });
+  if (instalada) {
+    const m = (await page.locator('#mapa').boundingBox())!, antes = await pin.getAttribute('style');
+    await pellizcar(m.x + m.width / 2, m.y + m.height / 2); await expect.poll(() => pin.getAttribute('style')).not.toBe(antes); expect(await escala()).toBe(1);
+  }
+  await pellizcar(195, 120);
+  if (instalada) expect(await escala()).toBe(1); else expect(await escala()).toBeGreaterThan(1.3);
+});

@@ -15,6 +15,14 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      // Instalada no hay barra del navegador para deshacer un zoom accidental: se bloquea el de la página, no el del mapa. En el navegador se puede ampliar.
+      if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+        document.documentElement.classList.add('app');
+        document.querySelector('meta[name=viewport]').content += ',maximum-scale=1,user-scalable=no';
+        document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      }
+    </script>
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     {noindex ? <meta name="robots" content="noindex,follow" /> : <link rel="canonical" href={abs(Astro.url.pathname)} />}

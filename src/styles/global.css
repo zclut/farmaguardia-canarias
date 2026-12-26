@@ -5,6 +5,7 @@
 :root { color-scheme: light dark; --bg: light-dark(#fff, #07182a); --ink: light-dark(#0b2239, #f1f6fb); --soft: light-dark(#41566a, #b5c7d8); --line: light-dark(#7a8ea1, #5d7891); --card: light-dark(#fff, #0f2740); --blue: light-dark(#075fa6, #8fcbff); --on: light-dark(#fff, #05223b); --open: light-dark(#0b7a3b, #14833f); --yel: #fc0; --yink: #1d1a00; --sea: light-dark(#d3e8f7, #0b2c4a) }
 @layer base {
   body { background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.5; overflow-x: clip }
+  html.app, html.app body { touch-action: pan-x pan-y }
   h1, h2, h3 { font-weight: 700; line-height: 1.2; text-wrap: balance }
   h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08 } h2 { font-size: 24px } h3 { font-size: 20px }
   main a { text-decoration: underline; text-underline-offset: 3px }

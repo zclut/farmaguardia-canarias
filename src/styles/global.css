@@ -43,9 +43,11 @@
   #mapa { height: min(70vh, 620px); min-height: 320px; border-radius: 12px; background: var(--sea); border: 1px solid var(--line); z-index: 0 }
   /* Móvil: primero el mapa, debajo la lista */
   @media (max-width: 767.98px) {
-    #buscador > section:first-child { display: contents } #buscador #lista { order: 1 } #buscador #lista > .vacio { margin-top: 0 }
-    #dias .boton { padding-inline: 11px } #dias .campo { padding-inline: 8px; font-size: 16px; justify-content: flex-start } #dias .campo::-webkit-calendar-picker-indicator { margin: 0; padding: 0 } #mapa { height: 38dvh; min-height: 250px } #caja-mapa { scroll-margin-top: 8px }
+    #buscador > section:first-child { display: contents } #buscador #filtro-mapa, #buscador #lista { order: 1 } #buscador #lista > .vacio { margin-top: 0 }
+    #dias .boton { padding-inline: 11px } #dias .campo { padding-inline: 8px; font-size: 16px; justify-content: flex-start } #dias .campo::-webkit-calendar-picker-indicator { margin: 0; padding: 0 } #mapa { height: 38dvh; min-height: 250px } #filtro-mapa { margin: 0 } #caja-mapa { scroll-margin-top: 8px }
   }
+  #buscar-aqui { position: absolute; top: 10px; left: 10px; z-index: 1; box-shadow: 0 2px 8px #0007 }
+  #filtro-mapa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px } #filtro-mapa:empty { display: none } #filtro-mapa small { width: 100%; font-size: 15px; color: var(--soft) }
   #resumen { display: flex; flex-wrap: wrap; gap: 4px 18px } #resumen[hidden] { display: none }
   .punto { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--open); margin-right: 7px; vertical-align: -1px } .punto.loc { background: var(--yel); border: 2px solid var(--yink) }
   #instalar { position: fixed; inset: auto 12px 12px; z-index: 6; display: flex; align-items: center; gap: 8px; max-width: 520px; margin: auto; padding: 10px 10px 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 2px 14px #0006; font-size: 16px; line-height: 1.3 } #instalar[hidden] { display: none }

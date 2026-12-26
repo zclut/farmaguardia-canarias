@@ -26,6 +26,8 @@ const buscar = (id: string) => datos!.farmacias.find((f) => f.id === id)!;
 
 const movil = matchMedia('(max-width: 767.98px)');
 const enCurso = () => { const t = Date.now(), zona = zonaFija ?? selZona?.value ?? ''; return datos!.turnos.filter((x) => x.i <= t && t < x.e && (!zona || buscar(x.f).zona === zona)).map((x) => x.f + x.m).join(); };
+let area: number[] | null = null, clave = '', vuelta = 0; // area: parte del mapa que el usuario ha pedido buscar
+const dentro = (f: Farmacia) => !area || (!!f.lat && f.lat >= area[0]! && f.lat <= area[2]! && f.lon! >= area[1]! && f.lon! <= area[3]!);
 let firma = '', dias = new Set<string>();
 function pintar() {
   if (!datos) return;
@@ -34,8 +36,10 @@ function pintar() {
   const deZona = datos.turnos.filter((x) => !zona || F.get(x.f)!.zona === zona);
   dias = new Set(deZona.map((x) => diaGuardia(x.i))); // solo se pueden elegir días con turnos
   if (cuando !== 'ahora' && !dias.has(cuando)) cuando = 'ahora';
-  const L = deZona.filter((x) => (cuando === 'ahora' ? x.i <= t && t < x.e : diaGuardia(x.i) === cuando));
-  const grupos: Turno[][] = cuando === 'ahora' ? L.map((x) => [x]) : porFarmacia(L);
+  const k = [datos.isla, zona, yo, cuando, vuelta].join(); if (k !== clave) { clave = k; area = null; $('buscar-aqui').hidden = true; }
+  const todos = deZona.filter((x) => (cuando === 'ahora' ? x.i <= t && t < x.e : diaGuardia(x.i) === cuando));
+  const agrupar = (L: Turno[]): Turno[][] => cuando === 'ahora' ? L.map((x) => [x]) : porFarmacia(L);
+  const total = agrupar(todos), L = todos.filter((x) => dentro(F.get(x.f)!)), grupos = agrupar(L);
   const orden = (g: Turno[]) => distancia(F.get(g[0]!.f)!).d;
   const loc = (g: Turno[]) => +g.every((x) => x.m === 'localizada');
   const arriba = (g: Turno[]) => +(movil.matches && g[0]!.f === elegida); // en el móvil, la elegida va justo debajo del mapa
@@ -48,7 +52,10 @@ function pintar() {
   const llamando = L.filter((x) => x.m === 'localizada').length, abiertas = L.length - llamando;
   $('resumen').hidden = cuando !== 'ahora' || !L.length;
   $('resumen').innerHTML = [abiertas && `<span class="punto"></span><b>${abiertas}</b> abierta${abiertas > 1 ? 's' : ''}`, llamando && `<span class="punto loc"></span><b>${llamando}</b> solo llamando`].filter(Boolean).map((x) => `<span>${x}</span>`).join('');
-  if (!grupos.length) {
+  const conPunto = datos.farmacias.filter((f) => f.lat), dudosas = area ? total.filter((g) => { const f = F.get(g[0]!.f)!, q = conPunto.filter((x) => x.zona === f.zona); return !f.lat && (!q.length || q.some(dentro)); }).length : 0;
+  $('filtro-mapa').innerHTML = area ? `<b>${grupos.length} de ${total.length} en esta zona</b><button type="button" class="boton" data-todas>Ver todas</button>${dudosas ? `<small>${dudosas === 1 ? 'Otra no tiene posición y podría estar aquí: está' : `Otras ${dudosas} no tienen posición y podrían estar aquí: están`} en «Ver todas».</small>` : ''}` : '';
+  if (area && !grupos.length && total.length) $('lista').innerHTML = '<div class="vacio"><h3>Ninguna farmacia de guardia situada en esta zona del mapa</h3><p class="mt-2">Aleja el mapa y busca otra vez, o pulsa «Ver todas».</p></div>';
+  else if (!grupos.length) {
     const i = ISLAS.find((x) => x[0] === datos!.isla)!;
     $('lista').innerHTML = `<div class="vacio"><h3>No tenemos turnos confirmados de ${esc(zona || datos.isla)} ${cuando === 'ahora' ? 'a esta hora' : 'para ese día'}</h3><p class="my-2">${datos.turnos.length ? 'Puede haber alguna guardia que no conste aquí. ' : 'Preferimos no mostrar un dato que pueda ser erróneo. '}Consulta la fuente oficial:</p><p><a class="font-bold" href="${esc(i[3])}">${esc(i[2])}</a></p><p class="mt-2">Emergencias: <b>112</b></p></div>`;
   } else {
@@ -60,10 +67,10 @@ function pintar() {
   }
   firma = enCurso();
   $('caja-mapa').hidden = !datos.farmacias.some((f) => f.lat);
-  const sinPunto = grupos.filter((g) => !F.get(g[0]!.f)!.lat).length;
-  $('sin-punto').textContent = sinPunto ? `${sinPunto} de ${grupos.length} no ${sinPunto > 1 ? 'tienen' : 'tiene'} posición: solo en la lista.` : '';
+  const sinPunto = total.filter((g) => !F.get(g[0]!.f)!.lat).length;
+  $('sin-punto').textContent = sinPunto ? `${sinPunto} de ${total.length} no ${sinPunto > 1 ? 'tienen' : 'tiene'} posición: solo en la lista.` : '';
   if ($('caja-mapa').hidden) return;
-  mapa?.pintar(grupos.map((g) => ({ f: F.get(g[0]!.f)!, loc: !!loc(g) })), yo, elegida, [datos.isla, zona, yo, cuando].join(), datos.farmacias.filter((f) => !zona || f.zona === zona));
+  mapa?.pintar(total.map((g) => ({ f: F.get(g[0]!.f)!, loc: !!loc(g) })), yo, elegida, clave, datos.farmacias.filter((f) => !zona || f.zona === zona));
 }
 let leido = 0;
 async function cargarIsla(isla: string) {
@@ -92,7 +99,7 @@ function prepararMapa() { // el mapa solo se descarga cuando va a verse
   new IntersectionObserver(async (e, o) => {
     if (!e.some((x) => x.isIntersecting)) return; o.disconnect();
     mapa = await import('./map');
-    mapa.crear($('mapa'), (id) => { elegida = id; pintar(); document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' }); });
+    mapa.crear($('mapa'), (id) => { elegida = id; if (!dentro(buscar(id))) area = null; pintar(); document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' }); }, () => { $('buscar-aqui').hidden = false; });
     pintar();
   }, { rootMargin: '200px' }).observe($('caja-mapa'));
 }
@@ -112,6 +119,8 @@ if (boton) boton.onclick = () => {
     await cargarIsla(isla); di(`Estás en ${isla}. Ordenado por distancia.`);
   }, () => di('No hemos podido usar tu ubicación. Elige isla y zona.'), { enableHighAccuracy: true, timeout: 12000 });
 };
+$('buscar-aqui').onclick = () => { area = mapa!.limites(); elegida = ''; $('buscar-aqui').hidden = true; pintar(); };
+$('filtro-mapa').onclick = (e) => { if ((e.target as HTMLElement).closest('[data-todas]')) { vuelta++; elegida = ''; pintar(); } };
 $('lista').onclick = (e) => {
   const el = e.target as HTMLElement, li = el.closest<HTMLElement>('[data-id]'); if (!li || !datos) return;
   const f = buscar(li.dataset.id!);

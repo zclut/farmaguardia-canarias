@@ -28,7 +28,7 @@
 ## Features
 
 - **Open or on call, at a glance.** Green means open; yellow means call first. Each card shows when the shift ends and how long is left.
-- **Map first on mobile**, with the list below it.
+- **Map first on mobile**, with the list below it. Move the map and tap "Buscar en esta zona" to list only that area.
 - **On duty now**, today, tomorrow or on any published date, with the hours of each shift.
 - **Sorted by distance.** Your location never leaves your device.
 - **Call or get directions** in one tap, plus a map you can zoom and move.

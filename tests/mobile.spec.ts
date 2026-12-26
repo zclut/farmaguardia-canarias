@@ -47,3 +47,19 @@ for (const instalada of [true, false]) test(`pellizcar la página ${instalada ? 
   await pellizcar(195, 120);
   if (instalada) expect(await escala()).toBe(1); else expect(await escala()).toBeGreaterThan(1.3);
 });
+test('la lista solo se filtra por el mapa si se pide, y se puede volver', async ({ page }) => {
+  await page.goto('/tenerife/'); await page.locator('.pin').first().waitFor(); const lista = page.locator('#lista .tarjeta'), aqui = page.locator('#buscar-aqui'), total = await lista.count();
+  await expect(aqui).toBeHidden(); await page.setViewportSize({ width: 390, height: 740 }); await page.waitForTimeout(400); await expect(aqui).toBeHidden(); // girar o encoger la pantalla no cuenta
+  await page.click('.leaflet-control-zoom-in'); await expect(aqui).toBeVisible(); await page.waitForTimeout(400); await page.click('.leaflet-control-zoom-in'); await page.waitForTimeout(400); expect(await lista.count()).toBe(total);
+  const caja = (await page.locator('#mapa').boundingBox())!, centros = await page.locator('.pin').evaluateAll((p) => p.map((x) => { const r = x.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }));
+  const visibles = centros.filter(([x, y]) => x! > caja.x && x! < caja.x + caja.width && y! > caja.y && y! < caja.y + caja.height).length;
+  await aqui.click(); await expect(aqui).toBeHidden(); await expect(lista).toHaveCount(visibles); expect(visibles).toBeLessThan(total);
+  await expect(page.locator('#filtro-mapa')).toContainText(`${visibles} de ${total} en esta zona`);
+  await page.click('[data-todas]'); await expect(lista).toHaveCount(total); await expect(page.locator('#filtro-mapa')).toBeEmpty(); await expect(aqui).toBeHidden();
+  await page.locator('.pin').first().dispatchEvent('click'); await lista.first().locator('.estado').click(); await expect(aqui).toBeHidden(); // centrar una farmacia no es mover el mapa
+});
+test('buscar en una zona sin farmacias no parece que falten datos', async ({ page }) => {
+  await page.goto('/gran-canaria/'); await page.locator('.pin').first().waitFor(); const c = (await page.locator('#mapa').boundingBox())!;
+  for (let i = 0; i < 2; i++) { await page.mouse.move(c.x + 30, c.y + 150); await page.mouse.down(); await page.mouse.move(c.x + 330, c.y + 150, { steps: 5 }); await page.waitForTimeout(150); await page.mouse.up(); }
+  await page.click('#buscar-aqui'); await expect(page.locator('#lista .vacio')).toContainText('Ninguna farmacia de guardia situada en esta zona'); await page.click('[data-dia="1"]'); await expect(page.locator('#filtro-mapa')).toBeEmpty(); await expect(page.locator('#lista .tarjeta').first()).toBeVisible();
+});

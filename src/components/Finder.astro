@@ -15,11 +15,12 @@ const { isla, zona } = Astro.props;
       </div>
       <p id="resumen" hidden class="w-full"></p>
     </div>
+    <div id="filtro-mapa" role="status"></div>
     <div id="lista"><slot /></div>
   </section>
   <section aria-label="Mapa" id="caja-mapa" class="min-w-0 md:sticky md:top-4 md:self-start">
     <noscript><style is:inline>#caja-mapa { display: none }</style></noscript>
-    <div id="mapa"></div>
+    <div class="relative"><div id="mapa"></div><button type="button" id="buscar-aqui" hidden class="boton principal">Buscar en esta zona</button></div>
     <p class="mt-2 text-sm text-(--soft)">Toca un punto para ver la farmacia. Posición aproximada. <b id="sin-punto"></b></p>
   </section>
 </div>

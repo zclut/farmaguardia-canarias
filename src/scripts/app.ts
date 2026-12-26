@@ -1,5 +1,6 @@
 import type { DatosIsla, Farmacia, Turno } from '../lib/types';
-import { dia, diaGuardia, largo, sello, selloBreve, sumar } from '../lib/time';
+import { dia, diaGuardia, largo, sello, sumar } from '../lib/time';
+import { actualizado } from './updated';
 import { destino, esc, porFarmacia, quedan, tarjeta } from '../lib/card';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -81,8 +82,7 @@ async function cargarIsla(isla: string) {
   centros = new Map(); $('dias').hidden = !datos!.turnos.length;
   if (selIsla) selIsla.value = isla;
   if (selZona) selZona.innerHTML = '<option value="">Todas</option>' + [...new Set(datos!.farmacias.map((f) => f.zona))].sort((a, b) => a.localeCompare(b, 'es')).map((z) => `<option>${esc(z)}</option>`).join('');
-  const a = document.getElementById('actualizado');
-  if (a && datos!.obtenidoEn) a.textContent = selloBreve(datos!.obtenidoEn);
+  actualizado(datos!.obtenidoEn);
   pintar(); prepararMapa();
 }
 function redCaida(si: boolean) {

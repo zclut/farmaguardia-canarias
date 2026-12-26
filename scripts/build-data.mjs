@@ -1,6 +1,6 @@
 // Une y valida los datos descargados.
 // Escribe data/shifts.json, que se sobrescribe cada vez: solo contiene los turnos vigentes.
-import { appendFile, readFile, readdir, writeFile, mkdir, stat } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir, stat } from 'node:fs/promises';
 import { ZONAS, islaLasPalmas } from './zones.mjs';
 import { leerPdf } from './parse-pdf.mjs';
 import { ubicar } from './geo.mjs';
@@ -97,5 +97,4 @@ const cambia = !(await readFile(SALIDA, 'utf8').catch(() => '')).endsWith(cuerpo
 await mkdir('local', { recursive: true });
 await writeFile(SALIDA, `{"obtenidoEn":${JSON.stringify(Object.fromEntries(Object.entries(consultado).sort().map(([f, t]) => [f, new Date(t).toISOString()])))},\n${cuerpo}`);
 await writeFile('local/report.txt', informe.sort().map((x) => x + '\n').join(''));
-if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `cambia=${cambia}\n`);
 console.log(`${G.length} farmacias (${G.filter((f) => f.lat).length} con punto en el mapa), ${turnos.length} turnos, ${informe.length} avisos en local/report.txt${cambia ? '' : '. Sin cambios'}`);

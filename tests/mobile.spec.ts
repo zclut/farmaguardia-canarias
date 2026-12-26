@@ -18,8 +18,10 @@ test('se ve qué está abierto y cuándo hay que llamar', async ({ page }) => {
 test('la última actualización está arriba y cambia con la isla', async ({ page }) => {
   await page.goto('/'); await expect(page.locator('.cabecera #actualizado')).toBeInViewport();
   const d = await (await page.request.get('/data/lanzarote.json')).json(); await page.selectOption('#isla', 'Lanzarote');
-  const hora = new Intl.DateTimeFormat('es', { timeZone: 'Atlantic/Canary', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).format(d.obtenidoEn);
-  await expect(page.locator('#actualizado')).toContainText(hora.replace(/^0/, ''));
+  await expect(page.locator('#actualizado')).toHaveAttribute('datetime', new Date(d.obtenidoEn).toISOString());
+  for (const [ms, texto] of [[40e3, 'hace 40 segundos'], [5 * 6e4, 'hace 5 minutos'], [3.9 * 36e5, 'hace 3 horas'], [3 * 864e5, 'hace 3 días']] as const) {
+    await page.clock.setFixedTime(d.obtenidoEn + ms); await page.reload(); await page.selectOption('#isla', 'Lanzarote'); await expect(page.locator('#actualizado')).toHaveText(texto);
+  }
 });
 test('aviso de instalación en Android: instala, se cierra y no insiste', async ({ page }) => {
   await page.goto('/'); await expect(page.locator('#instalar')).toBeHidden();

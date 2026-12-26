@@ -16,3 +16,10 @@ export const selloBreve = (t: number) => fBreve.format(t);
 export const sello = (t: number) => fSello.format(t);
 /** Día de guardia: lo que empieza de madrugada pertenece al turno de la víspera. */
 export const diaGuardia = (i: number) => dia(i - 6 * 36e5);
+const fHace = new Intl.RelativeTimeFormat('es');
+/** Tiempo transcurrido, siempre redondeado hacia abajo: «hace 40 segundos», «hace 3 horas». */
+export function hace(t: number, ahora: number) {
+  const s = Math.max(1, Math.floor((ahora - t) / 1000));
+  const [n, u] = s < 60 ? [s, 'second'] as const : s < 3600 ? [s / 60, 'minute'] as const : s < 48 * 3600 ? [s / 3600, 'hour'] as const : [s / 86400, 'day'] as const;
+  return fHace.format(-Math.floor(n), u);
+}

@@ -50,7 +50,7 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
       <div class="w py-4 md:py-6">
         {migas.length > 0 && <nav aria-label="Ruta" class="mb-2 text-[15px] md:mb-3"><ol class="flex flex-wrap gap-x-2">{camino.map((m, i) => <li>{i < camino.length - 1 ? <><a href={ruta(m.ruta)}>{m.nombre}</a> <span aria-hidden="true">›</span></> : <span aria-current="page">{m.nombre}</span>}</li>)}</ol></nav>}
         <h1>{h1}</h1>
-        {actualizado && <p class="mt-1 text-[15px] md:mt-2">Última actualización: <time id="actualizado" datetime={new Date(actualizado).toISOString()}>{selloBreve(actualizado)}</time></p>}
+        {actualizado && <p class="mt-1 text-[15px] md:mt-2">Farmacias actualizadas <time id="actualizado" datetime={new Date(actualizado).toISOString()}>el {selloBreve(actualizado)}</time></p>}
         <slot name="cabecera" />
       </div>
     </header>
@@ -65,6 +65,7 @@ const datos = [...ld, ...(migas.length ? [{ '@context': 'https://schema.org', '@
       </div>
     </footer>
     <Instalar />
+    <script>import '../scripts/updated';</script>
     <script is:inline define:vars={{ sw: ruta('/sw.js'), alcance: ruta('/'), activo: import.meta.env.PROD }}>
       if (activo && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw, { scope: alcance }).catch(() => {}));
     </script>

@@ -2,7 +2,8 @@
 // (Tenerife, La Palma, La Gomera y El Hierro). Node 20 o superior, sin dependencias.
 //
 //   PERMISO_COFTF=si CONTACTO=tu@correo.es node scripts/download-tenerife.mjs   solo con autorización del colegio
-//   Añade un mes (2026-12) para bajar solo ese, o --forzar para volver a bajar los que ya tienes.
+//   Añade un mes (2026-12) para bajar solo ese, --forzar para volver a bajar los que ya tienes
+//   o --horas=14 para volver a bajar solo los que tengan más de 14 horas.
 //
 // El robots.txt del colegio excluye estas rutas: sin su autorización, no lo uses.
 import { mkdir, writeFile, readFile, access, rename } from 'node:fs/promises';
@@ -59,8 +60,9 @@ async function descargarZona(zona, anio, mm, archivo) {
 
 const args = process.argv.slice(2);
 const forzar = args.includes('--forzar');
+const horas = Number(args.find((a) => /^--horas=\d+$/.test(a))?.slice(8) ?? Infinity);
 const pedido = args.find((a) => /^\d{4}-(0[1-9]|1[0-2])$/.test(a));
-if (args.some((a) => a !== '--forzar' && a !== pedido)) {
+if (args.some((a) => a !== '--forzar' && a !== pedido && !/^--horas=\d+$/.test(a))) {
   console.error('Argumento no válido. Ejemplo: 2026-12 --forzar');
   process.exit(1);
 }
@@ -95,7 +97,9 @@ for (const [anio, mes] of meses) {
   const fechas = JSON.parse(await readFile(registro, 'utf8').catch(() => '{}'));
   for (const { zona } of lista.data) {
     const archivo = path.join(carpeta, `${slug(zona)}.pdf`);
-    if (!forzar && await existe(archivo)) continue;
+    // Sin fecha anotada, cuenta como antiguo
+    const reciente = horas === Infinity || Date.now() - Date.parse(fechas[`${slug(zona)}.pdf`]) < horas * 36e5;
+    if (!forzar && reciente && await existe(archivo)) continue;
     try {
       await descargarZona(zona, anio, mm, archivo);
       fechas[`${slug(zona)}.pdf`] = new Date().toISOString();

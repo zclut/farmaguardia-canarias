@@ -41,11 +41,10 @@
 
 | When (UTC) | What happens |
 |---|---|
-| Every day, 05:23 | Checks both sources and republishes the site |
-| 25th to 31st, also 17:23 | Second check, to pick up next month's shifts |
-| Mondays, 05:23 | Downloads every Tenerife PDF again, to catch corrections |
+| Every day, 05:23 | Downloads the shifts from both sources again and republishes the site |
+| Every day, 17:23 | Checks Las Palmas again and downloads any Tenerife PDF the morning run missed |
 
-GitHub may start these runs late. Each page shows, under its title, when its source was last downloaded. The change of shift itself does not depend on these runs: your browser works it out from the current time.
+GitHub may start these runs late. Each page shows, under its title, how long ago its source was last downloaded. The change of shift itself does not depend on these runs: your browser works it out from the current time.
 
 Built with Astro, TypeScript, Tailwind CSS and Leaflet.
 

@@ -1,5 +1,5 @@
 // Descarga las guardias del COF de Las Palmas (Gran Canaria, Lanzarote, La Graciosa y Fuerteventura).
-// Una petición por día: hoy y los siguientes, hasta DIAS. Guarda downloads/laspalmas/AAAA-MM-DD.json
+// Una petición por día, desde el día de guardia en curso hasta el primero sin publicar (máximo DIAS). Guarda downloads/laspalmas/AAAA-MM-DD.json
 //
 //   PERMISO_COFLP=si CONTACTO=tu@correo.es node scripts/download-las-palmas.mjs   solo con autorización del colegio
 import { mkdir, writeFile, rename } from 'node:fs/promises';
@@ -25,7 +25,8 @@ const pedir = async (url, opciones = {}) => {
 const nonce = (await (await pedir(WEB)).text()).match(/vbf_vars\s*=\s*\{"nonce":"([^"]+)"/)?.[1];
 if (!nonce) throw new Error('la página ya no trae el nonce: revisa si ha cambiado');
 
-const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary' }).format(new Date());
+// Día de guardia en curso: hasta las 9:00 sigue vigente el turno que empezó ayer
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary' }).format(Date.now() - 9 * 36e5);
 await mkdir(DESTINO, { recursive: true });
 let fallos = 0;
 for (let i = 0; i < DIAS; i++) {

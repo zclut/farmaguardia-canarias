@@ -35,6 +35,16 @@
 - **No guessing.** Data that fails validation is not shown; the site links to the official source instead.
 - **No cookies, no analytics.**
 
+## How often the data updates
+
+| When (UTC) | What happens |
+|---|---|
+| Every day, 05:23 | Checks both sources and republishes the site |
+| 25th to 31st, also 17:23 | Second check, to pick up next month's shifts |
+| Mondays, 05:23 | Downloads every Tenerife PDF again, to catch corrections |
+
+GitHub may start these runs late. The footer of the site shows when the shifts were last checked. The change of shift itself does not depend on these runs: your browser works it out from the current time.
+
 Built with Astro, TypeScript, Tailwind CSS and Leaflet.
 
 ## Development
@@ -66,7 +76,7 @@ Requires [pnpm](https://pnpm.io/), which downloads the project's Node version by
 
 The `Update and deploy` workflow publishes to GitHub Pages. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 
-- It runs on every push to `main` and once a day. At the end of the month it checks twice a day for next month's shifts.
+- It runs on the [schedule above](#how-often-the-data-updates), by hand from **Actions**, and on every push to `main`. A push republishes the site without downloading new shifts.
 - It overwrites `data/shifts.json` with the shifts still in force.
 - If a zone fails, its previous shifts are kept until the dates they covered.
 - Doubtful data opens an issue, which closes once resolved.

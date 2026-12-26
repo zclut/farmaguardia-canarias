@@ -27,9 +27,8 @@ if (!nonce) throw new Error('la página ya no trae el nonce: revisa si ha cambia
 
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary' }).format(new Date());
 await mkdir(DESTINO, { recursive: true });
-let fallos = 0, vacios = 0;
-// Tres días seguidos sin ningún turno en toda la provincia: el resto aún no está publicado
-for (let i = 0; i < DIAS && vacios < 3; i++) {
+let fallos = 0;
+for (let i = 0; i < DIAS; i++) {
   const d = new Date(`${hoy}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + i);
   const fecha = d.toISOString().slice(0, 10);
@@ -46,8 +45,12 @@ for (let i = 0; i < DIAS && vacios < 3; i++) {
     const grupos = r?.data?.data?.informacion;
     if (!r.success || !Array.isArray(grupos)) throw new Error('respuesta no reconocida');
     const farmacias = grupos.flatMap((g) => g.contenido);
-    if (!farmacias.length) { console.log(`– ${fecha}: sin turnos publicados`); vacios++; continue; }
-    vacios = 0;
+    if (!farmacias.length) {
+      // Un día sin turnos en toda la provincia: lo que sigue aún no está publicado. Hoy siempre debe haber.
+      console.log(`– ${fecha}: sin turnos publicados`);
+      if (i === 0) fallos++;
+      break;
+    }
     const paginas = (r.data.data.metadatos ?? r.data.data).paginacion?.totalPaginas;
     if (paginas > 1) throw new Error(`hay ${paginas} páginas y solo se ha leído una`);
     const f = `${DESTINO}/${fecha}.json`;

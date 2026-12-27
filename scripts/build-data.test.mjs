@@ -26,3 +26,14 @@ test('una zona que se vacía conserva sus turnos; las demás se actualizan', asy
   await rm(`${c}/downloads`, { recursive: true }); assert.equal((await correr(c, P)).cod, 0); assert.equal((await lee(c)).turnos.length, 9); // fallo total de la fuente
   await rm(c, { recursive: true });
 });
+
+test('una zona sin datos nuevos solo atrasa la fecha de su isla', async () => {
+  const c = await carpeta();
+  for (const n of [1, 2]) await pon(c, n, [farm([D(n)], 'Telde')]);
+  await correr(c, P); const d = await lee(c), vieja = '2026-01-01T00:00:00.000Z';
+  assert.deepEqual(Object.keys(d.obtenidoEn), ['Fuerteventura', 'Gran Canaria', 'La Graciosa', 'Lanzarote']);
+  d.obtenidoEn['Gran Canaria'] = d.obtenidoEn.Lanzarote = vieja; await writeFile(`${c}/data/shifts.json`, JSON.stringify(d));
+  for (const n of [1, 2]) await pon(c, n, [farm([D(n)], 'Arrecife')]);
+  await correr(c, P); const r = (await lee(c)).obtenidoEn; assert.equal(r['Gran Canaria'], vieja); assert.notEqual(r.Lanzarote, vieja);
+  await rm(c, { recursive: true });
+});

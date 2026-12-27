@@ -1,5 +1,5 @@
 // Descarga los PDF de guardias del COF de Santa Cruz de Tenerife
-// (Tenerife, La Palma, La Gomera y El Hierro). Node 20 o superior, sin dependencias.
+// (Tenerife, La Palma, La Gomera y El Hierro). Node 20 o superior.
 //
 //   PERMISO_COFTF=si CONTACTO=tu@correo.es node scripts/download-tenerife.mjs   solo con autorización del colegio
 //   Añade un mes (2026-12) para bajar solo ese, --forzar para volver a bajar los que ya tienes
@@ -8,6 +8,7 @@
 // El robots.txt del colegio excluye estas rutas: sin su autorización, no lo uses.
 import { mkdir, writeFile, readFile, access, rename } from 'node:fs/promises';
 import path from 'node:path';
+import { leerPdf } from './parse-pdf.mjs';
 
 const BASE = process.env.BASE_URL ?? 'https://www.coftenerife.es';
 const PAUSA = Number(process.env.PAUSA_MS ?? 2500);
@@ -41,6 +42,9 @@ function mesesPorDefecto() {
   return [[a, m], m === 12 ? [a + 1, 1] : [a, m + 1]];
 }
 
+// El colegio nombra cada PDF con la hora en segundos: si alguien pide otra zona a la vez, puede llegar el suyo.
+const sirve = async (pdf, zona, anio, mm) => (await leerPdf(pdf, slug(zona), anio, +mm).catch(() => null))?.guardias.length > 0;
+
 async function descargarZona(zona, anio, mm, archivo) {
   // 1. Esta petición genera el PDF y responde con una redirección en JavaScript.
   const html = await (await pedir(
@@ -54,6 +58,7 @@ async function descargarZona(zona, anio, mm, archivo) {
   if (url.origin !== new URL(BASE).origin) throw new Error(`dominio inesperado: ${url.origin}`);
   const pdf = Buffer.from(await (await pedir(url)).arrayBuffer());
   if (pdf.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error('lo descargado no es un PDF');
+  if (!await sirve(pdf, zona, anio, mm)) throw new Error('el PDF es de otra zona o mes, o no se puede leer');
   await writeFile(`${archivo}.tmp`, pdf);
   await rename(`${archivo}.tmp`, archivo);
 }
@@ -99,9 +104,11 @@ for (const [anio, mes] of meses) {
     const archivo = path.join(carpeta, `${slug(zona)}.pdf`);
     // Sin fecha anotada, cuenta como antiguo
     const reciente = horas === Infinity || Date.now() - Date.parse(fechas[`${slug(zona)}.pdf`]) < horas * 36e5;
-    if (!forzar && reciente && await existe(archivo)) continue;
+    if (!forzar && reciente && await existe(archivo) && await sirve(await readFile(archivo), zona, anio, mm)) continue;
     try {
-      await descargarZona(zona, anio, mm, archivo);
+      for (let intento = 1; ; intento++) {
+        try { await descargarZona(zona, anio, mm, archivo); break; } catch (e) { if (intento === 3) throw e; console.log(`↻ ${anio}-${mm} ${zona}: ${e.message}`); }
+      }
       fechas[`${slug(zona)}.pdf`] = new Date().toISOString();
       await writeFile(registro, JSON.stringify(fechas, null, 1));
       console.log(`✓ ${anio}-${mm} ${zona}`);

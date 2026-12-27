@@ -67,8 +67,9 @@ test('buscar en una zona sin farmacias no parece que falten datos', async ({ pag
 });
 test('si ninguna tiene posición, el mapa y la tarjeta lo dicen', async ({ page }) => {
   const d = await (await page.request.get('/data/tenerife.json')).json(); // se quitan las posiciones para no depender de los datos del día
-  for (const f of d.farmacias) if (f.zona === 'Arico y Fasnia' && f.n.includes('Casais')) { delete f.lat; delete f.lon; }
-  await page.clock.setFixedTime(new Date('2026-12-26T12:00:00Z')); await page.route('**/data/tenerife.json', (r) => r.fulfill({ json: d }));
+  const suyas = d.farmacias.filter((f: { zona: string }) => f.zona === 'Arico y Fasnia'), t = d.turnos.findLast((x: { f: string }) => suyas.some((f: { id: string; lat?: number }) => f.id === x.f && f.lat));
+  for (const f of suyas) { delete f.lat; delete f.lon; }
+  await page.clock.setFixedTime(t.i + 36e5); await page.route('**/data/tenerife.json', (r) => r.fulfill({ json: d }));
   await page.goto('/tenerife/arico-y-fasnia/'); await page.locator('#dias').waitFor(); await expect(page.locator('#lista .tarjeta')).toHaveCount(1);
   await expect(page.locator('#mapa-vacio')).toBeVisible(); await expect(page.locator('.sin-pos')).toContainText('No sale en el mapa');
   await page.unroute('**/data/tenerife.json'); await page.reload(); await page.locator('.pin').waitFor(); await expect(page.locator('#mapa-vacio')).toBeHidden(); await expect(page.locator('.sin-pos')).toHaveCount(0);

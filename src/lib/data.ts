@@ -8,7 +8,7 @@ import { diaGuardia } from './time';
 const permitida = (f: 'coftf' | 'coflp') => process.env[f === 'coftf' ? 'PERMISO_COFTF' : 'PERMISO_COFLP'] === 'si';
 
 const Esquema = z.object({
-  obtenidoEn: z.partialRecord(z.enum(['coftf', 'coflp']), z.iso.datetime()),
+  obtenidoEn: z.record(z.string(), z.iso.datetime()),
   farmacias: z.array(z.object({
     fuente: z.enum(['coftf', 'coflp']), n: z.string().min(12), dir: z.string().min(3), zona: z.string(), isla: z.string(),
     tel: z.string().regex(/^[6789]\d{8}$/).optional(), lat: z.number().min(27.5).max(29.5).optional(), lon: z.number().min(-18.3).max(-13.3).optional(), conf: z.string().optional(),
@@ -35,7 +35,7 @@ export const ISLAS = ['Tenerife', 'La Palma', 'La Gomera', 'El Hierro', 'Gran Ca
 }));
 
 function cargar() {
-  const vacio = { obtenidoEn: {} as Partial<Record<'coftf' | 'coflp', number>>, farmacias: [] as Farmacia[], turnos: [] as Turno[] };
+  const vacio = { obtenidoEn: {} as Record<string, number>, farmacias: [] as Farmacia[], turnos: [] as Turno[] };
   const archivo = 'data/shifts.json';
   if (!existsSync(archivo)) return vacio;
   const d = Esquema.parse(JSON.parse(readFileSync(archivo, 'utf8')));
@@ -51,12 +51,12 @@ function cargar() {
     return [{ id, ...f }];
   });
   const turnos = d.turnos.flatMap((t) => { const id = ids[t.f]; return id ? [{ ...t, f: id }] : []; });
-  return { obtenidoEn: Object.fromEntries(Object.entries(d.obtenidoEn).filter(([f]) => permitida(f as 'coftf')).map(([f, t]) => [f, Date.parse(t)])) as typeof vacio.obtenidoEn, farmacias, turnos };
+  return { obtenidoEn: Object.fromEntries(Object.entries(d.obtenidoEn).filter(([isla]) => permitida(ISLAS.find((i) => i.nombre === isla)!.fuente === FUENTES.coftf ? 'coftf' : 'coflp')).map(([isla, t]) => [isla, Date.parse(t)])), farmacias, turnos };
 }
 export const DATOS = cargar();
 export const COMPILADO = Date.now();
-/** Última consulta a la fuente de una isla. */
-export const consultado = (isla: string) => DATOS.obtenidoEn[ISLAS.find((i) => i.nombre === isla)!.fuente === FUENTES.coftf ? 'coftf' : 'coflp'] ?? null;
+/** Última descarga de los turnos de una isla: la más antigua de sus zonas. */
+export const consultado = (isla: string) => DATOS.obtenidoEn[isla] ?? null;
 const porId = new Map(DATOS.farmacias.map((f) => [f.id, f]));
 export const farmacia = (id: string) => porId.get(id)!;
 export const deZona = (z: Zona) => DATOS.turnos.filter((t) => { const f = farmacia(t.f); return f.isla === z.isla && f.zona === z.nombre; });

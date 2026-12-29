@@ -1697,5 +1697,118 @@
   ],
   "confianza": "alta",
   "origen": "cartociudad+osm"
+ },
+ "tf|san-cristobal-de-la-laguna|922258938|Plaza San Cristóbal, 31 (La Milagrosa)": {
+  "p": [
+   28.48463,
+   -16.314245
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922624090|C/ Don Quijote, 8 Los Andenes (Taco)": {
+  "p": [
+   28.448841,
+   -16.305017
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|taco|922612915|C/ Chafira, 2 Las Moraditas (Taco)": {
+  "p": [
+   28.446213,
+   -16.290756
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922791021|C/ Eugenio Dguez. Urb. Las Flores-Costa de Adeje(frente Pueblo Canario)": null,
+ "tf|santa-cruz-de-la-palma|922417477|C/ El Rosario, 16 (Barrio El Galeón)": {
+  "p": [
+   28.681171,
+   -17.771514
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|santa-cruz-de-la-palma|922416552|C/ Antonio González Suárez, 63 - (Urb. Benahoare - Local 5)": null,
+ "tf|adeje-y-arona|922733423|C/La Gomera, 31 (El Fraile)": null,
+ "tf|adeje-y-arona|922715773|C/ Londres nº2 CC Plaza del Duque (Fañabé)": null,
+ "tf|adeje-y-arona|922785131|Urb.El Chaparral-Local 98 B Costa del Silencio (Las Galletas)": null,
+ "tf|adeje-y-arona|922751855|Avda. Antonio Domínguez, 2 (anexo Hotel Best Tenerife) - Playa Las Américas": {
+  "p": [
+   28.057654,
+   -16.732468
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922721064|Carretera General, 54. La Camella": null,
+ "tf|adeje-y-arona|922783003|Avda. Fernando Salazar Edf. Lorena II ( Las Galletas)": null,
+ "tf|adeje-y-arona|922790787|Avda.de los Pueblos,14-Urb.Garajonay-local,7-Costa Adeje-junto al USP Hospital C. Adeje": {
+  "p": [
+   28.074423299397136,
+   -16.730194880353107
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922750256|Avda. Las Américas, C.C. Américas Plaza (Frente Hotel Mare Nostrum) Playa Las Américas.": null,
+ "tf|adeje-y-arona|922716309|Avda. los Pueblos,29 -Parque Rcial.Vilaflor-L-24-Costa Adeje (frente C.C. San Eugenio)": {
+  "p": [
+   28.077546,
+   -16.732445
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922730609|C/ Fuerteventura, 78 (El Fraile)": {
+  "p": [
+   28.011504484390862,
+   -16.668594578880494
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922765200|Carretera General. Valle San Lorenzo.": null,
+ "tf|adeje-y-arona|922780019|C/ Tinerfe el Grande, 9 -Adeje-próximo al Edf. De Correos de Adeje": {
+  "p": [
+   28.11938770941257,
+   -16.72587165820776
+  ],
+  "confianza": "media",
+  "origen": "cartociudad"
+ },
+ "tf|adeje-y-arona|922795025|Avda.Juan Carlos I nº16 Edificio Simón, local 7 (Los Cristianos)": {
+  "p": [
+   28.056223,
+   -16.712589
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922725505|Avda. de la Constitución, 18 Arona Casco (Frente al Centro de Salud)": {
+  "p": [
+   28.097845,
+   -16.682424
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922794962|Paseo Rincón del Puerto, 6 (Los Cristianos)": {
+  "p": [
+   28.05004,
+   -16.719835
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
+ },
+ "tf|adeje-y-arona|922710339|C/ Grande, 31-Adeje-(frente Caja Canarias)": {
+  "p": [
+   28.121436,
+   -16.724778
+  ],
+  "confianza": "alta",
+  "origen": "cartociudad+osm"
  }
 }
